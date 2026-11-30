@@ -1,536 +1,3012 @@
 <!doctype html>
-<html lang="zh-Hant-HK">
+<html lang="zh-Hant">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>模組二｜甚麼是機器學習？ · V5</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模組二｜教材原文與費曼圖解</title>
 <style>
-:root{color-scheme:light;--ink:#183049;--muted:#526a83;--border:#cbd9e7;font:15px/1.55 system-ui,"Microsoft JhengHei",sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:#f0f5f9;color:var(--ink)}
-header{display:flex;gap:10px;align-items:center;background:#fff;border-bottom:1px solid var(--border);padding:8px 16px;position:sticky;top:0;z-index:3}
-header div{margin-right:auto}header b,.eyebrow{color:#205b95;letter-spacing:.1em}header small{display:block;color:var(--muted)}
-header a{background:#163658;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none}
-main{max-width:1280px;margin:auto;padding:16px}
-.eyebrow{font-size:.77rem;font-weight:700;margin:0}h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;margin:.25em 0}.intro,footer{font-size:.88rem;color:var(--muted)}footer{margin-top:12px}
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-button{font:inherit;background:white;border:1px solid var(--border);border-radius:6px;padding:.4em .65em;color:inherit;cursor:pointer}
-button:hover{border-color:#407ab1}button[aria-pressed=true]{background:#214e76;color:white}button:focus-visible,a:focus-visible{outline:3px solid #2e77aa;outline-offset:2px}
-.canvas{background:white;border:1px solid var(--border);border-radius:10px;overflow:auto;min-height:400px}
-.mindmap{display:grid;grid-template-columns:minmax(0,1fr) 102px minmax(0,1fr);align-items:center;min-width:1050px;padding:18px}
-.mindmap.single{grid-template-columns:0 110px minmax(0,1fr);min-width:610px}
-.wing{display:grid;align-content:center;gap:24px}.left{border-right:1px solid #93a8ba}.right{border-left:1px solid #93a8ba}
-.root{background:#214e76;color:white;white-space:pre-line;font-weight:750;border-radius:8px}
-.branch{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;color:var(--branch);position:relative;padding-left:14px}
-.branch::before{content:"";position:absolute;top:50%;width:14px;border-top:1px solid currentColor;left:0}
-.left .branch{direction:rtl;padding:0 14px 0 0}.left .branch::before{left:auto;right:0}.left .branch>*{direction:ltr}
-.branch-title{background:color-mix(in srgb,var(--branch) 10%,white);border-color:var(--branch);font-weight:750}
-.groups{border-inline-start:1px solid color-mix(in srgb,var(--branch) 50%,white);margin-left:7px;padding-left:8px}
-.left .groups{border-inline-start:0;border-inline-end:1px solid color-mix(in srgb,var(--branch) 50%,white);margin:0 7px 0 0;padding:0 8px 0 0}
-.group{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:6px}
-.left .group{grid-template-columns:minmax(0,1fr) 78px}.left .group h3{grid-column:2;grid-row:1}.left .group ul{grid-column:1;grid-row:1}
-.group h3{font-size:.8rem;border-bottom:1px solid currentColor;margin:0}.group ul{list-style:none;margin:3px 0;padding:0}
-.group li{border-bottom:1px solid #d7e3ed}.group li button{width:100%;text-align:left;border:0;border-radius:0;background:transparent;color:var(--branch);font-size:.85rem;font-weight:750;padding:6px 3px}.group li button:hover,.group li button[aria-pressed=true]{background:#e8f1f8}.group span,.group small{display:block;color:var(--ink);font-weight:450;font-size:.77rem}.group small{color:#805118}
-.single .group li button{font-size:1rem}.overview .group li button{padding-block:4px}
-.group li .term{font-weight:750}
-.group li .brief{display:inline;color:var(--ink);font:inherit;font-weight:450}
-.group li button.term-row[aria-expanded=true]{background:#edf4f9}
-.group li button.term-row::after{content:"＋";float:right;margin-left:.35em;color:var(--branch)}
-.group li button.term-row[aria-expanded=true]::after{content:"−"}
-.inline-explanation{margin:0 0 .45rem .35rem;padding:.15rem .25rem .25rem .65rem;border-inline-start:2px solid var(--branch);color:var(--ink);font-size:.85rem}
-.inline-explanation p{margin:.4rem 0}
-.inline-explanation .flow span{border:0;border-radius:0;padding:.16em .1em}
-.inline-explanation .actions button,.inline-explanation article>button{width:auto;border:1px solid var(--border);border-radius:5px;padding:.28em .55em}
-.flow{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}.flow li{display:flex;align-items:center;gap:.3rem}.flow li+li::before{content:attr(data-symbol)}.flow span{border:1px solid var(--border);padding:.35em;border-radius:5px}.flow .active span{background:#dceafa;border-color:#205b95}
-.stage{color:#205b95}table{border-collapse:collapse;width:100%;margin-top:.5rem}td,th{border:1px solid var(--border);padding:.3rem;text-align:center}svg{max-width:100%;height:auto}.actions{display:flex;gap:6px;flex-wrap:wrap}
-.clean header,.clean .intro,.clean footer,.clean nav>label,.clean #sectionNav,.clean .inline-explanation{display:none}
-.presentation main{max-width:none}.presentation .canvas{min-height:75vh}
-@media print{header,nav,.inline-explanation{display:none}.canvas{overflow:visible;border:0}.mindmap{min-width:0}.branch,.group{break-inside:avoid}body{background:white}}
-.nested{border:1px solid #5a82ac;border-radius:7px;background:#edf4fb;margin:.35em 0;padding:.4em .65em;font-weight:650}.nested .nested{margin-left:.35em;background:#fff}.nested .nested .nested{background:#dceaf9}
-.module-switch{display:flex;gap:4px;margin:0!important}.module-switch a{background:white;color:var(--ink);border:1px solid var(--border);white-space:nowrap}.module-switch a[aria-current=page]{background:#163658;color:#fff}
+:root{--ink:#18334c;--muted:#53697c;--line:#d5e0e9;--blue:#205e96;--paper:#fff;--bg:#f3f7fa;--accent:#b17926;font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.8}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,a,select,summary{touch-action:manipulation}button,select{background:white;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:7px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--blue)}button[aria-pressed=true],a[aria-current=page]{background:var(--ink);color:white}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e7ab40;outline-offset:3px}a{color:var(--blue)}header{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:14px max(22px,calc((100vw - 1440px)/2));background:var(--paper);border-bottom:1px solid var(--line)}header b{display:block;font-size:15px;letter-spacing:.06em}header small{color:var(--muted);font-size:12px}.module-switch{display:flex;gap:5px;margin-left:auto}.module-switch a{text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}main{max-width:1480px;padding:30px 28px 70px;margin:auto}h1{font-size:clamp(26px,3.4vw,40px);line-height:1.3;margin:0 0 18px;letter-spacing:.02em}h2{font-size:27px;line-height:1.5;margin:0 0 12px}h3{font-size:21px;margin:32px 0 10px}h4{font-size:19px;margin:0 0 12px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 0}.toolbar label{display:flex;gap:8px;align-items:center}.toolbar label select{max-width:100%}.intro{max-width:960px;color:var(--muted);margin:6px 0 14px;font-size:15px}.section-nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 28px}.section-nav button{padding:5px 11px;font-size:15px}.map{display:grid;grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr);gap:24px;align-items:center;padding:16px 0}.wing{display:grid;gap:22px}.map-root{background:var(--ink);color:white;border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.6;font-size:25px;border:8px solid #e0ebf4}.map-root small{font-size:14px}.branch{border-left:4px solid var(--branch);padding:10px 18px;position:relative;background:linear-gradient(90deg,#eaf1f6,transparent)}.branch button{text-align:left;border:0;padding:0;background:none;color:var(--ink);font-weight:750;font-size:21px;line-height:1.6}.branch .topics{display:flex;gap:5px 14px;flex-wrap:wrap;font-size:14px;margin-top:8px;color:var(--muted)}.branch:before{content:"";position:absolute;width:26px;border-top:2px solid var(--line);top:50%;left:-28px}.wing:first-child .branch:before{left:auto;right:-28px}.reading{max-width:980px;margin:auto}.chapter{background:var(--paper);padding:30px 38px;border:1px solid var(--line);border-radius:9px;margin:0 0 28px}.source-meta{font-size:13px;color:var(--muted);margin-bottom:22px;display:flex;gap:10px;flex-wrap:wrap}.source-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.95}.original-block{padding:18px 0;border-bottom:1px solid #e6edf2;break-inside:avoid}.original-block:last-child{border-bottom:0}.reference{color:#62788a;font-size:12px;display:block;margin-top:8px}.explain{margin-top:12px;background:#f3f8fc;border-left:3px solid var(--blue);border-radius:0 6px 6px 0}.explain>summary{cursor:pointer;color:#205e96;font-size:14px;font-weight:700;padding:8px 13px}.lesson{padding:20px 22px;border-top:1px solid var(--line)}.lesson p{margin:10px 0;font-size:16px;line-height:1.9}.lesson .example{color:#485b6d;border-left:2px solid #caac73;padding-left:12px;margin:18px 0}.lesson .example strong{display:block;color:#895d1f;font-size:13px}.diagram{margin-top:18px;overflow-x:auto;background:white;border:1px solid var(--line);border-radius:7px;padding:15px}.diagram svg{width:100%;height:auto;display:block;min-width:420px;font-family:inherit}.diagram svg text{fill:#18334c;font-family:inherit;font-size:17px}.diagram svg .small{font-size:14px;fill:#53697c}.diagram svg .blue{fill:#2568a3}.diagram svg .orange{fill:#bd7025}.diagram figcaption{font-size:13px;color:var(--muted);margin-top:9px}.diagram .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.diagram label{font-size:14px}.diagram input[type=range]{max-width:100%;width:210px;accent-color:var(--blue)}.diagram input[type=number]{width:72px;padding:5px;border:1px solid var(--line);border-radius:5px}.diagram output{font-size:15px}.diagram table{width:100%;border-collapse:collapse;font-size:15px;min-width:320px}.diagram th,.diagram td{border:1px solid var(--line);padding:10px;text-align:center}.diagram td.tp{background:#e3f2f1}.diagram td.fn{background:#fcebd9}.diagram td.fp{background:#fff2e1}.metric-results{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px}.metric-results p{background:#eef4f8;padding:9px;margin:0;font-size:14px}.vocabulary{width:100%;border-collapse:collapse}.vocabulary td,.vocabulary th{border-bottom:1px solid var(--line);text-align:left;padding:8px 12px}.vocabulary th{font-weight:650;font-size:14px;color:var(--muted)}.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}.compare .chapter{padding:24px}.compare .reading{max-width:none}.compare-label{color:var(--blue);font-size:15px;font-weight:700}.empty{padding:30px;color:var(--muted)}.clean header,.clean .toolbar,.clean .section-nav,.clean .intro,.clean footer,.clean details{display:none}.clean main{padding-top:20px}.presentation main{max-width:none}.status{font-size:14px;color:var(--muted)}footer{font-size:12px;color:var(--muted);margin:35px auto 0;max-width:980px;border-top:1px solid var(--line);padding-top:20px}body[data-print=source] .explain{display:none}#print-content{display:none}.book-intro{margin:0 0 25px;padding:18px 24px;background:#e9f1f7;border-left:3px solid var(--blue)}.book-intro p{margin:0;font-size:16px}.book-intro small{font-size:12px;color:var(--muted)}
+@media(max-width:1050px){.map{grid-template-columns:1fr 1fr;gap:20px}.map-root{grid-column:1/-1;grid-row:1;aspect-ratio:auto;border-radius:12px;padding:12px;font-size:23px}.branch:before{display:none}.compare{display:block}.compare .chapter{padding:25px}.chapter{padding:24px}}
+@media(max-width:650px){:root{font-size:16px}header{padding:12px;gap:8px;flex-wrap:wrap}header small{display:none}.module-switch{margin-left:0}header b{font-size:13px}main{padding:24px 14px 45px}.map{grid-template-columns:1fr}.map-root{grid-column:auto}.wing{gap:15px}.branch{padding-left:13px}.branch button{font-size:19px}.toolbar{gap:7px}.toolbar button{font-size:13px;padding:6px 9px}.chapter{padding:22px 17px}h2{font-size:23px}.lesson{padding:15px 12px}.diagram{margin-inline:-5px;padding:8px}.metric-results{grid-template-columns:1fr}.section-nav{gap:5px}.section-nav button{font-size:14px;padding:4px 8px}}
+@media print{@page{size:A4;margin:14mm}header,.toolbar,.section-nav,.intro,footer,#view,.status{display:none!important}#print-content{display:block}body,main{background:white;color:#122b40;padding:0;max-width:none;font-size:11pt}.chapter{border:0;padding:0;margin:0;break-before:page}.chapter:first-child{break-before:auto}h2{font-size:20pt}h3{font-size:14pt;margin-top:20px;break-after:avoid}.original-block{padding:10px 0;break-inside:auto}.source-text{font-size:11pt;line-height:1.7}.reference{font-size:8pt}.explain{background:#f5f8fb}.explain>summary{display:none}.lesson{padding:12px;break-inside:auto}.lesson p{font-size:10pt}.diagram{break-inside:avoid;overflow:visible;margin:8px 0}.diagram svg{min-width:0;max-height:210px}.diagram input,.diagram button,.diagram .controls{display:none}.diagram table{font-size:9pt}.diagram figcaption{font-size:8pt}.metric-results p{font-size:9pt}.compare{display:block}.book-intro{padding:12px}.vocabulary{font-size:10pt}}
+.clean-exit{display:none}.clean .clean-exit{display:block;position:fixed;right:15px;bottom:15px;z-index:20;box-shadow:0 3px 15px #19364d20}.zoom-controls{display:flex;align-items:center;gap:3px}.zoom-controls button{padding:6px 10px}.source-text{font-size:var(--note-size,1rem)}.lesson p{font-size:var(--lesson-size,16px)}@media print{.clean-exit{display:none!important}.source-text{font-size:11pt}.lesson p{font-size:10pt}}
 </style>
-
-
-<header><div><b>MACHINE LEARNING / R1</b><small>獅子會全港學界 AI 挑戰賽 · 模組二</small></div><div class="module-switch" role="navigation" aria-label="切換模組"><a href="/">模組一</a><a href="./" aria-current="page">模組二</a></div><button id="fullscreen">全屏 F</button></header>
+<header><div><b>MACHINE LEARNING / R1</b><small>獅子會全港學界 AI 挑戰賽 · 模組二</small></div><nav class="module-switch" aria-label="切換模組"><a href="/">模組一</a><a href="/module2/" aria-current="page">模組二</a></nav><button id="fullscreen">全屏 F</button></header>
 <main>
-<p class="eyebrow">MODULE 02 / 教材知識樹 · V5</p>
 <h1>甚麼是機器學習？</h1>
-<p class="intro">點擊名詞，在該行下方展開費曼式解說及圖解。</p>
-<nav aria-label="導圖工具">
-<button id="detailed" aria-pressed="true">完整導圖</button><button id="overview" aria-pressed="false">概念總覽</button><button id="clean" aria-pressed="false">進入截圖模式</button>
-<button id="minus" aria-label="縮小">−</button><button id="resetZoom" aria-label="重設縮放">100%</button><button id="plus" aria-label="放大">＋</button>
-<button id="print">列印／存 PDF</button>
-<label><input type="checkbox" id="senior" checked> 顯示高中補充</label>
-</nav>
-<nav id="sectionNav" aria-label="模組二章節"></nav>
-<section id="view" aria-label="學習內容"></section>
-<footer>導圖依 R1 初中及高中 v5.1 教材整理。2.1、2.2 部分例子取自「回顾AI讲解方式」可查閱的片段，其他例子及圖解為預覽版補寫。</footer>
+<p class="intro">教材原文按節排列。展開各段下方的費曼講解，可查看教學例子與圖解。</p>
+<div class="toolbar" aria-label="筆記工具">
+<label for="grade">教材版本 <select id="grade"><option value="junior">初中組 S1–S3</option><option value="senior">高中組 S4–S6</option><option value="compare">初高中對照</option></select></label>
+<button id="expand">展開全部講解</button><button id="clean" aria-pressed="false">截圖模式</button>
+<span class="zoom-controls"><button id="smaller" aria-label="縮小筆記字體">−</button><button id="font-reset" aria-label="重設筆記字體">100%</button><button id="larger" aria-label="放大筆記字體">＋</button></span>
+<button id="print-source">列印原文</button><button id="print-lessons">列印含講解</button>
+</div>
+<nav class="section-nav" id="sectionNav" aria-label="模組二章節"></nav>
+<div id="view"></div><div id="print-content"></div><p id="status" class="status" aria-live="polite"></p>
+<footer>原文來源為獅子會全港學界 AI 挑戰賽 R1 v5.1 初中組第 13–21 頁、高中組第 14–23 頁。原文保留教材措辭及標點，依網頁閱讀調整換行。費曼講解、教學例子及互動圖解為教學補充。R1 作答期間不得使用 AI 工具。</footer>
 </main>
+<button class="clean-exit" id="clean-exit">退出截圖模式</button>
+<script id="source-data" type="application/json">{
+  "senior": {
+    "name": "獅子會AI挑戰賽_高中組_S4-S6_R1溫習材料_v5.1(4).pdf",
+    "intro": "本模組深入三種學習範式、模型生命週期、訓練診斷與評估指標，並強調泛化能力須以獨立資料及符合用途的指標評估。",
+    "introPage": 14,
+    "sections": [
+      {
+        "id": "2.1",
+        "title": "AI、機器學習、深度學習與 LLM 的關係",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：AI、ML、DL 與 LLM 構成常見的概念從屬關係，但實際模型設計、參數規模及訓練方式有多種變體，不能將某個固定層數當成深度學習的唯一標準。包含關係之外，還要能判斷一個任務需要哪一層級的技術，這涉及資料量與成本考量。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "人工智能是最廣泛的領域；機器學習是其中運用資料改善任務表現的一類方法；深度學習則廣泛運用多層神經網絡進行表示學習。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "大型語言模型通常使用深度學習技術，在龐大語料或多模態資料上訓練，但不能把所有 AI 都視為語言模型。傳統知識表示、搜尋、路徑規劃與規則系統亦是 AI 的重要組成。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "深度學習中的「深度」一般指模型含有多個可學習的處理層，而非存在一條全球統一的「超過三層才算深度學習」硬性門檻。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "深度架構可以是卷積神經網絡、循環網絡、Transformer 或其他形式。模型規模、層數與參數數量互有關聯，但性能亦取決於資料、訓練方法與問題特性。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "R1 每年都考包含關係，亦常考「資料量與方法選擇」的實務判斷。",
+            "pages": [
+              14
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "製造業品質檢測：以規則檢查尺寸屬傳統編程；以傳統機器學習預測設備故障，數千筆感測紀錄已足夠；以深度學習辨識產品表面瑕疵，需要大量圖像；以大型語言模型整理維修報告才需要 LLM。四種技術可以並存於同一間工廠。",
+            "pages": [
+              14
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「AI 等於 LLM」→ LLM 只覆蓋文字生成與理解的一小部分。②「深度學習必然優於傳統方法」→ 資料不足或需可解釋性時，傳統方法更合適。③「不用神經網絡即非 AI」→ 符號推理與規則系統亦屬 AI。",
+            "pages": [
+              14
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "包含關係排序題，或問某應用最少需要哪一層技術。關鍵詞：AI ⊃ ML ⊃ DL ⊃ LLM、任務配適、資料量限制。",
+            "pages": [
+              14
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "選型的實務判準可整理為三條：資料量是否足夠支撐深度模型、是否需要逐項解釋、以及推論成本是否可接受。三條之中若有兩條不利，通常應考慮較簡單的方法。",
+            "pages": [
+              14
+            ],
+            "group": 5
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 從屬關係：AI ⊃ ML ⊃ DL ⊃ LLM",
+            "pages": [
+              15
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 「深度」＝多個可學習處理層，非固定門檻",
+            "pages": [
+              15
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 深度架構種類多（CNN／RNN／Transformer）",
+            "pages": [
+              15
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 性能取決於資料、方法與問題，不只是規模",
+            "pages": [
+              15
+            ],
+            "group": 6
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              15
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "表示學習 Representation learning",
+            "pages": [
+              15
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "參數規模 Parameter scale",
+            "pages": [
+              15
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "循環神經網絡 Recurrent Neural Network (RNN)",
+            "pages": [
+              15
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "特徵工程 Feature engineering",
+            "pages": [
+              15
+            ],
+            "group": 7
+          }
+        ]
+      },
+      {
+        "id": "2.2",
+        "title": "監督式、非監督式及強化學習",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：三種學習範式在訓練訊號及目標函數上不同。須注意非監督式方法不一定只用距離，強化學習也不保證探索後必然收斂至最優策略。選用範式的關鍵考量是標註成本、試錯安全與獎勵設計。",
+            "pages": [
+              15
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "監督式學習（Supervised Learning）以包含輸入及目標答案的樣本進行訓練。房價預測屬回歸，垃圾郵件辨認屬分類。常見方法包括線性回歸、決策樹、支持向量機及神經網絡。訓練資料標籤若不準確或不具代表性，即使訓練分數很高，部署後仍可能產生錯誤。",
+            "pages": [
+              15
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "非監督式學習（Unsupervised Learning）主要分析未提供目標標籤的資料，以尋找群集、資料表示或異常模式。K-Means 按特定距離準則分群，主成分分析（PCA）透過線性變換保留主要變異方向以減少維度。",
+            "pages": [
+              15
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "須注意：PCA 降維通常會犧牲部分資訊，不能一般性地稱為無損映射。分群結果亦不會自動給每群一個具有客觀意義的名稱，需要分析者結合背景解釋。",
+            "pages": [
+              15
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "強化學習（Reinforcement Learning）透過智能體與環境互動，觀察行動帶來的回饋，學習能在長期取得良好回報的策略。AlphaGo 的訓練結合監督學習、強化學習及搜尋，而不是單靠某一種演算法。",
+            "pages": [
+              15
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "回饋設計十分重要；若獎勵函數與真正目標不一致，系統可能學到表面上高分、實際上不安全的策略。",
+            "pages": [
+              15
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "此外，強化學習不保證探索後必然收斂至最優策略。",
+            "pages": [
+              15
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "R1 由情境反推範式，並常追問成本或風險。這是把概念應用於實務的考法。",
+            "pages": [
+              15
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "物流場景：以已標註的歷史資料預測送達時間（監督式）；以未標籤的客戶行為分群制定推廣策略（非監督式）；以模擬環境訓練倉庫機械人揀貨路徑（強化學習）。強化學習需要可安全試錯的環境，因此常用模擬器而非真實倉庫。",
+            "pages": [
+              15
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「無標籤即無法學習」→ 非監督式利用結構與相似度。②「強化學習的獎勵設計是小事」→ 設計不當會導致投機行為。③「一種範式足以處理整個專案」→ 實務上多階段混合。",
+            "pages": [
+              16
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "情境分類並追問成本或風險。答題關鍵詞：標註成本、試錯環境、獎勵設計。",
+            "pages": [
+              16
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "強化學習的獎勵設計涉及「目標錯配」問題：模型會最大化實際獎勵，而非設計者心中的意圖。因此需要獎勵塑形、約束條件與模擬環境中的安全測試。",
+            "pages": [
+              16
+            ],
+            "group": 5
+          },
+          {
+            "heading": "深入一點",
+            "text": "補充一點：三種範式可串成同一專案的不同階段：先以非監督式分群探索資料結構，再以監督式建立預測模型，最後在可模擬的環境中以強化學習優化決策。這種階段式安排是實務上常見的組合方式。",
+            "pages": [
+              16
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 三種範式的訓練訊號與目標函數不同",
+            "pages": [
+              16
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● PCA 降維有資訊損失，分群需背景解釋",
+            "pages": [
+              16
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 強化學習不保證收斂至最優策略",
+            "pages": [
+              16
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 獎勵設計不一致 ⇒ 危險策略",
+            "pages": [
+              16
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              16
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "監督式學習 Supervised Learning",
+            "pages": [
+              16
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "非監督式學習 Unsupervised Learning",
+            "pages": [
+              16
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "強化學習 Reinforcement Learning",
+            "pages": [
+              16
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "獎勵函數 Reward function",
+            "pages": [
+              16
+            ],
+            "group": 8
+          }
+        ]
+      },
+      {
+        "id": "2.3",
+        "title": "從問題定義到模型部署的完整流程",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：資料治理、測試設計與部署後監測同樣屬模型生命週期。時間序列與群組數據須按情境切分，並保留獨立測試資料以估計泛化表現。流程中資料清理與部署後監察最常被低估，亦最影響實際成效。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "第一步是把現實問題化為具體且可量度的任務，例如預測學校食堂每天的午餐需求。團隊須先決定預測對象、資料收集時段、評估方式及使用結果的實際目的。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "第二步是取得具法律及倫理基礎的資料，檢查遺漏、重複、格式不一致、極端值及樣本代表性，必要時取得有效同意。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "第三步是劃分訓練、驗證和測試資料。常見的 70%／15%／15% 只是一種參考比例，不是工業界所有問題都必須採用的規定。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "關鍵陷阱：假如預測未來月份的需求，訓練集應以較早期資料為主，並以較近期資料驗證，避免用未來資訊預測過去；如果同一病人有多次紀錄，亦須防止該病人的資料同時出現在訓練及測試集而誇大效能。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "第四步是選擇合適模型並調整超參數，過程中使用訓練資料更新模型、驗證資料比較方案。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "第五步是在完成模型選擇後，以未用作調參的測試資料進行最終評估。第六步則是部署、監測資料分佈改變、追蹤錯誤及適時重新訓練。部署不代表項目結束，因為現實環境、設備及使用者行為都可能持續改變。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "R1 考步驟排序與關鍵環節；R3 的方案要求完整流程敘述，這是可直接引用的框架。",
+            "pages": [
+              17
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "以大學收生預測模型為例：定義問題（預測入學後表現、以甚麼指標衡量成功）；收集資料（中學成績、面試評分，處理缺漏與不一致）；訓練模型；以未見過的年份資料測試；部署給收生部門作參考，並保留人手決定權；監察不同學院與背景的表現差異，必要時重訓。整個流程須留下版本與決策紀錄，以符合問責要求。",
+            "pages": [
+              17
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「以程式開發為起點」→ 定義問題與成功標準必須先行。②「部署即結束」→ 監察與重訓屬持續工作。",
+            "pages": [
+              17
+            ],
+            "group": 3
+          },
+          {
+            "heading": "常見誤解",
+            "text": "③「測試集可以重複使用」→ 反覆以同一測試集調參會造成資訊洩漏。",
+            "pages": [
+              17
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "步驟排序、關鍵環節判斷，以及測試集使用方式的提問。答題框架：定義 → 資料 → 訓練 → 測試 → 部署→ 監察與重訓。",
+            "pages": [
+              17
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "資料洩漏的三種常見形態：測試集與訓練集重疊、以未來資訊預測過去（時間洩漏）、以及在特徵中包含標籤的代理變數。三者在實務審核中都會被逐項檢查。",
+            "pages": [
+              17
+            ],
+            "group": 5
+          },
+          {
+            "heading": "深入一點",
+            "text": "補充一點：測試集的使用次數應嚴格限制。若以同一測試集反覆調參，模型等於間接看過測試資料，最終表現會被高估。實務做法是訓練集、驗證集、測試集三分，測試集只在最終評估使用一次。",
+            "pages": [
+              17
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 問題先化為可量度任務",
+            "pages": [
+              18
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 切分比例是參考，非硬性規定",
+            "pages": [
+              18
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 時間序列按時間切分；群組數據防同一實體跨集",
+            "pages": [
+              18
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 最終評估須用未參與調參的測試資料",
+            "pages": [
+              18
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 部署後仍要監測與重新訓練",
+            "pages": [
+              18
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              18
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "資料洩漏 Data leakage",
+            "pages": [
+              18
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "超參數 Hyperparameter",
+            "pages": [
+              18
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "泛化表現 Generalization performance",
+            "pages": [
+              18
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "資料分佈改變 Distribution shift",
+            "pages": [
+              18
+            ],
+            "group": 8
+          }
+        ]
+      },
+      {
+        "id": "2.4",
+        "title": "損失函數、學習率與過擬合",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：訓練及驗證損失的差距可提供欠擬合、過擬合或不穩定的線索，但並非單一診斷標準。可結合早停、正則化、資料增強與獨立測試。由損失曲線判斷訓練狀態，是工程實務中最常用的診斷方法。",
+            "pages": [
+              18
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "損失函數（Loss Function）量度模型預測與目標的差距。訓練程序通常透過梯度下降及其變體調整參數，力求降低適當定義的訓練損失。",
+            "pages": [
+              18
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "學習率決定每次更新的幅度；過大時，訓練可能震盪或無法收斂；過小時，訓練可能非常緩慢。實際診斷須綜合觀察曲線、資料批次及優化器，而不能只靠某一張圖斷定原因。",
+            "pages": [
+              18
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "欠擬合（Underfitting）是模型連訓練資料中有用的規律也未學好，可能因為模型能力不足、特徵欠佳或訓練不充分。過擬合（Overfitting）則是模型過於貼合訓練集的偶然細節，在新資料上的表現變差。",
+            "pages": [
+              18
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "典型跡象是訓練損失持續下降，而驗證損失在某一階段不再改善；但兩條曲線的關係也會因資料增強、正則化和量度方式而有所不同。",
+            "pages": [
+              18
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "為降低過擬合風險，研究者可以使用更多且更具代表性的資料、資料增強、模型簡化、權重正則化、Dropout 或早停法（Early Stopping）。早停法依驗證集指標決定何時停止訓練，但不是只要曲線反彈一次就必須終止；判斷時通常會設定合理的耐心週期。",
+            "pages": [
+              18
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "模型的泛化能力應以獨立資料及符合用途的指標評估，而不能聲稱單靠 Validation Loss 就能證明系統真正理解問題。",
+            "pages": [
+              19
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "R1 以訓練與測試表現的落差考查診斷能力；這也是理解正則化、早停與資料擴增的基礎。",
+            "pages": [
+              19
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "以預測樓價為例：損失函數衡量預測與實際價格差距，學習率決定每步參數調整幅度。若訓練誤差持續下降而驗證誤差回升，表示模型開始記住訓練樣本。對策包括增加樣本、降低模型複雜度、加入正則化、以及在驗證誤差開始回升時停止訓練（早停）。",
+            "pages": [
+              19
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「訓練誤差越低越好」→ 過低往往是過擬合的訊號。②「學習率設定無關緊要」→ 過大會震盪不收斂，過小則訓練過慢。③「正則化會降低表現」→ 它降低訓練表現但通常提升泛化能力。",
+            "pages": [
+              19
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "給出訓練與驗證表現的描述，要求診斷並提出兩項對策。關鍵詞：泛化、過擬合、正則化、早停、驗證集。",
+            "pages": [
+              19
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "判讀規則可標準化：訓練誤差低而驗證誤差高屬過擬合；兩者同時高屬欠擬合；兩者接近但整體表現不足則可能是特徵或標籤定義問題。能在短答中寫出這三種判讀，通常屬高分段答案。",
+            "pages": [
+              19
+            ],
+            "group": 5
+          },
+          {
+            "heading": "深入一點",
+            "text": "補充一點：診斷除了看誤差，亦可看學習曲線。資料量增加而驗證誤差仍高，通常表示模型容量不足或特徵不足；資料增加而驗證誤差明顯下降，則偏向資料量不足造成的過擬合。",
+            "pages": [
+              19
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 損失＝預測與目標差距；梯度下降調整參數",
+            "pages": [
+              19
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 學習率過大震盪、過小緩慢",
+            "pages": [
+              19
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 過擬合＝訓練好、驗證差",
+            "pages": [
+              19
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 改善方式：資料、增強、簡化、正則化、Dropout、早停",
+            "pages": [
+              19
+            ],
+            "group": 7
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 泛化須用獨立資料與合適指標",
+            "pages": [
+              20
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              20
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "損失函數 Loss function",
+            "pages": [
+              20
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "梯度下降 Gradient descent",
+            "pages": [
+              20
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "正則化 Regularization",
+            "pages": [
+              20
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "早停法 Early stopping",
+            "pages": [
+              20
+            ],
+            "group": 8
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "Dropout Dropout",
+            "pages": [
+              20
+            ],
+            "group": 8
+          }
+        ]
+      },
+      {
+        "id": "2.5",
+        "title": "分類指標、混淆矩陣與實際風險",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：混淆矩陣可區分真陽性、假陽性、真陰性與假陰性；應根據任務成本選擇precision、recall、F1、AUROC 或其他指標，而非只看準確率。指標選擇由後果決定；類別不平衡時，準確率會嚴重誤導。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "分類模型常使用混淆矩陣統計真正例、假正例、真負例及假負例。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "準確率（Accuracy）是全部預測中正確的比例；精確率（Precision）關心系統判為正例時有多少是真的；召回率（Recall）關心真正正例中有多少被找到；F1 分數則兼顧精確率與召回率。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "當正例非常罕見時，模型即使全部預測為負例，也可能有很高的準確率，因此只報告準確率往往不足。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "AUROC 等指標可在不同判別門檻下評估排序能力。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "以交通意外風險警報作例，漏報風險可能造成安全問題，誤報過多則可能令操作員疲於應付。哪個指標更重要取決於真實情境及錯誤成本。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "公平性亦要納入考量：如果模型在不同人群、地區或設備類型上的錯誤率不同，研究者應調查原因並審慎改善，而不是只展示整體平均分數。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "R1 常考「應提高精確率或召回率」，並要求說明理由。這是把技術指標與倫理判斷結合的題型。",
+            "pages": [
+              20
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "醫療篩查應提高召回率以減少漏檢，接受較多誤報並以覆檢排除；反過來，發出正式警告或紀律指控的系統應提高精確率，避免錯誤指控造成的名譽損害。若資料中正例僅佔百分之一，即使全部判為負例亦可得 99% 準確率，因此必須同時檢視召回率與精確率。",
+            "pages": [
+              20
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「準確率高即代表系統可靠」→ 類別不平衡時會誤導。②「兩類錯誤可同時降至最低」→ 一般存在取捨。③「指標選擇屬技術問題」→ 應由應用後果決定。",
+            "pages": [
+              20
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "情境題：判斷應優先降低哪一類錯誤並說明後果。答題框架：後果分析 → 指標選擇 → 配套措施（如人手覆核）。",
+            "pages": [
+              20
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "指標體系可再擴展：F1 用於平衡精確率與召回率；ROC 曲線與 AUC 用於比較不同閾值下的整體表現；失誤成本矩陣則把不同錯誤的金錢或人命成本量化，用於決定最佳閾值。",
+            "pages": [
+              20
+            ],
+            "group": 5
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 混淆矩陣四格：TP／FP／TN／FN",
+            "pages": [
+              21
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 精確率＝判正例準不準；召回率＝找到多少正例",
+            "pages": [
+              21
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● F1 兼顧兩者；AUROC 評估排序能力",
+            "pages": [
+              21
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 罕見正例下準確率會誤導",
+            "pages": [
+              21
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 指標選擇取決於錯誤成本與公平性要求",
+            "pages": [
+              21
+            ],
+            "group": 6
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              21
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "混淆矩陣 Confusion matrix",
+            "pages": [
+              21
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "精確率 Precision",
+            "pages": [
+              21
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "召回率 Recall",
+            "pages": [
+              21
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "AUROC AUROC",
+            "pages": [
+              21
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "F1 分數 F1 score",
+            "pages": [
+              21
+            ],
+            "group": 7
+          }
+        ]
+      },
+      {
+        "id": "2.6",
+        "title": "神經網絡與深度表示學習",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：多層表示學習使用參數矩陣及非線性轉換，依目標任務採用不同輸出與損失設計；神經網絡是受生物啟發的計算模型，並不等同真實神經系統。表示學習把特徵工程內化到網路結構中，但同時帶來可解釋性與資源需求的代價。",
+            "pages": [
+              21
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "人工神經網絡由可學習的參數和一連串運算構成，典型設計包含輸入、隱藏處理及輸出。每層可透過線性變換、啟動函數、正規化或注意力運算建立新的表示。",
+            "pages": [
+              21
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "不同任務可使用不同輸出方式，例如回歸直接輸出連續數值、二元分類輸出分數或機率，多類別分類才常見 Softmax；因此並非所有神經網絡的輸出層都必須使用 Softmax。",
+            "pages": [
+              21
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "深度表示學習的長處是能從資料中學得不同抽象層次的特徵，例如圖像處理可由局部邊緣逐步形成形狀與高階語義。",
+            "pages": [
+              21
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "不過，這只是理解模型的一個有用教學例子，不能假定每個神經元都對應人類可命名的單一概念。模型仍可能對資料分佈改變、視覺干擾及惡意輸入十分敏感。",
+            "pages": [
+              21
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "實務意涵：深度模型的高表現往往伴隨對輸入分佈的依賴；部署時須監測輸入分佈、加入輸入驗證，並在安全敏感場景考慮對抗性測試。",
+            "pages": [
+              22
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "R1 考深度學習的原理與限制，包括逐層特徵學習與過擬合風險的關係。",
+            "pages": [
+              22
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "以醫學影像辨識為例：最底的卷積層偵測邊緣與紋理；中層組合出形狀與組織結構；高層對應病灶類型。",
+            "pages": [
+              22
+            ],
+            "group": 2
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "每層的抽象程度遞增。問題是：模型給出診斷後，臨床上仍需說明依據，因此可解釋性方法（如顯著圖）與人手覆核成為部署條件。",
+            "pages": [
+              22
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「層數越多表現必然越好」→ 需相應資料與運算資源，否則更易過擬合。②「深度學習擺脫了特徵工程」→ 工作轉移到資料表示與網路設計。③「可解釋性可以事後補做」→ 高風險場景應在設計階段納入。",
+            "pages": [
+              22
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "會問某一層大約學到甚麼、層數與泛化的關係，或高風險場景的部署條件。關鍵詞：多層抽象、表示學習、可解釋性、人手覆核。",
+            "pages": [
+              22
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "表示學習與可解釋性的張力是治理核心：能力提升往往來自更複雜的表示，而問責要求可解釋的依據。",
+            "pages": [
+              22
+            ],
+            "group": 5
+          },
+          {
+            "heading": "深入一點",
+            "text": "實務解法包括事後解釋方法、替代模型與決策記錄，並在高風險場景保留人手最終決定。",
+            "pages": [
+              22
+            ],
+            "group": 5
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 每層以線性變換＋非線性建立新表示",
+            "pages": [
+              22
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 輸出層依任務而異，非一律 Softmax",
+            "pages": [
+              22
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 深層學到抽象統計特徵，非人類概念",
+            "pages": [
+              22
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 對分佈改變與惡意輸入敏感，需監測與對抗測試",
+            "pages": [
+              22
+            ],
+            "group": 6
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              22
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "啟動函數 Activation function",
+            "pages": [
+              23
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "正規化 Normalization",
+            "pages": [
+              23
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "Softmax Softmax",
+            "pages": [
+              23
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "對抗性輸入 Adversarial input",
+            "pages": [
+              23
+            ],
+            "group": 7
+          }
+        ]
+      }
+    ]
+  },
+  "junior": {
+    "name": "獅子會AI挑戰賽_初中組_S1-S3_R1溫習材料_v5.1(2).pdf",
+    "intro": "本模組說明機器學習的三種學習方式、開發流程、常見失誤（過擬合）與評估方法，並建立「模型表現要用對的指標衡量」的觀念。",
+    "introPage": 13,
+    "sections": [
+      {
+        "id": "2.1",
+        "title": "AI、機器學習、深度學習與 LLM 的關係",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：AI、ML、DL、LLM 構成從屬關係，但實際模型設計有多種變體，不能把某個固定層數當成深度學習的唯一標準。四層包含關係是 R1 的固定考點，同時要記住：不同任務適合不同層級的技術。",
+            "pages": [
+              13
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "人工智能是最廣泛的領域；機器學習是其中運用資料改善任務表現的一類方法；深度學習則廣泛運用多層神經網絡進行表示學習。",
+            "pages": [
+              13
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "大型語言模型通常使用深度學習技術，在龐大語料或多模態資料上訓練，但不能把所有 AI 都視為語言模型。傳統知識表示、搜尋、路徑規劃與規則系統亦是 AI 的重要組成。",
+            "pages": [
+              13
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "深度學習中的「深度」一般指模型含有多個可學習的處理層，而非存在一條全球統一的「超過三層才算深度學習」硬性門檻。",
+            "pages": [
+              13
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "深度架構可以是卷積神經網絡、循環網絡、Transformer 或其他形式。模型規模、層數與參數數量互有關聯，但性能亦取決於資料、訓練方法與問題特性。",
+            "pages": [
+              13
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "這四個名詞的包含關係每年都會出現。更重要的是判斷：一個任務該用傳統機器學習還是深度學習，取決於資料量與問題複雜度。",
+            "pages": [
+              13
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "以香港中小企為例：用試算表資料預測每月現金流，傳統機器學習已足夠；辨認店內貨架缺貨需要電腦視覺，多用深度學習；生成客戶回覆草稿才需要大型語言模型。企業未必需要最大模型，而是需要合適的模型。",
+            "pages": [
+              13
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「AI 就是 LLM」→ LLM 只是其中一小部分。②「深度學習在資料少時仍一定優勝」→ 資料少時傳統方法往往更穩定。③「非神經網絡的方法不算 AI」→ 符號推理與規則系統亦屬 AI。",
+            "pages": [
+              13
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "會要求排列包含關係或判斷某技術屬哪一層。記法：AI ⊃ 機器學習 ⊃ 深度學習 ⊃ 大型語言模型；並要能舉出「不需用到 LLM 的 AI 應用」。",
+            "pages": [
+              13
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "一個實務判斷：資料量少、要求可解釋、或需要頻繁更新規則時，傳統方法往往比深度學習更合適。這類「不選大模型」的判斷，是 R1 容易得分的角度。",
+            "pages": [
+              13
+            ],
+            "group": 5
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 從屬關係：AI ⊃ 機器學習 ⊃ 深度學習 ⊃ LLM",
+            "pages": [
+              14
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 「深度」指多個可學習的處理層",
+            "pages": [
+              14
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 深度架構有多種形式（CNN／RNN／Transformer）",
+            "pages": [
+              14
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 不是所有 AI 都是語言模型",
+            "pages": [
+              14
+            ],
+            "group": 6
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              14
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "深度學習 Deep Learning",
+            "pages": [
+              14
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "表示學習 Representation learning",
+            "pages": [
+              14
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "卷積神經網絡 Convolutional Neural Network (CNN)",
+            "pages": [
+              14
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "循環網絡 Recurrent Neural Network (RNN)",
+            "pages": [
+              14
+            ],
+            "group": 7
+          }
+        ]
+      },
+      {
+        "id": "2.2",
+        "title": "監督式、非監督式及強化學習",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：三種學習範式的訓練訊號與目標函數不同。非監督式不只靠距離；強化學習不保證收斂至最優策略。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "本節要點",
+            "text": "除了三種範式，還要理解標註成本與試錯成本的分別，這是選用方法時的實際考慮。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "監督式學習（Supervised Learning）以包含輸入及目標答案的樣本進行訓練。房價預測屬回歸，垃圾郵件辨認屬分類。常見方法包括線性回歸、決策樹、支持向量機及神經網絡。訓練標籤若不準確或不具代表性，即使訓練分數很高，部署後仍可能產生錯誤。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "非監督式學習（Unsupervised Learning）主要分析未提供目標標籤的資料，以尋找群集、資料表示或異常模式。K-Means 按特定距離準則分群，主成分分析（PCA）透過線性變換保留主要變異方向以減少維度。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "值得注意：PCA 降維通常會犧牲部分資訊，不能一般性地稱為無損映射。分群結果亦不會自動給每群一個具客觀意義的名稱，需要分析者結合背景解釋。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "強化學習（Reinforcement Learning）透過智能體與環境互動，觀察行動帶來的回饋，學習能在長期取得良好回報的策略。AlphaGo 的訓練結合監督學習、強化學習及搜尋，而不是單靠某一種演算法。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "回饋設計十分重要：若獎勵函數與真正目標不一致，系統可能學到表面上高分、實際上不安全的策略。",
+            "pages": [
+              14
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "R1 會由應用情境反推學習範式。你只需要問兩條問題：有沒有已標好的答案？是否存在可重複的獎勵訊號？",
+            "pages": [
+              14
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "① 監督式：用已標籤的中文句子訓練垃圾訊息分類器。②非監督式：把家長查詢自動分成幾類，事先沒有人標好類別。③強化學習：訓練機械人搬運貨物，成功一次加一分。標註成本與試錯成本不同：監督式前期人手標註成本高，強化學習則需要可安全試錯的環境。",
+            "pages": [
+              15
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「沒有標籤就無法學習」→ 非監督式靠相似度與結構分群。②「強化學習一定表現最好」→ 它需要大量互動，且獎勵設計不當會學到錯的行為。③「一個專案只能用一種範式」→ 實務上常先分群（非監督式）再分類（監督式）。",
+            "pages": [
+              15
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "情境分類題，並可能問某一範式的主要成本或風險。答題關鍵詞：有標籤、無標籤、獎勵試錯。",
+            "pages": [
+              15
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "強化學習的關鍵風險是獎勵設計：若獎勵只反映單一目標，模型可能學到符合獎勵但不符合原意的行為。",
+            "pages": [
+              15
+            ],
+            "group": 5
+          },
+          {
+            "heading": "深入一點",
+            "text": "這屬「目標錯配」的典型例子。",
+            "pages": [
+              15
+            ],
+            "group": 5
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 監督式＝有目標答案；非監督式＝找群集或異常；強化學習＝互動取回饋",
+            "pages": [
+              15
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● PCA 降維會犧牲部分資訊",
+            "pages": [
+              15
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 分群結果需人結合背景解釋",
+            "pages": [
+              15
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 獎勵設計與真正目標不一致會導致危險策略",
+            "pages": [
+              15
+            ],
+            "group": 6
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              15
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "監督式學習 Supervised Learning",
+            "pages": [
+              15
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "非監督式學習 Unsupervised Learning",
+            "pages": [
+              15
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "強化學習 Reinforcement Learning",
+            "pages": [
+              15
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "主成分分析 Principal Component Analysis (PCA)",
+            "pages": [
+              15
+            ],
+            "group": 7
+          }
+        ]
+      },
+      {
+        "id": "2.3",
+        "title": "從問題定義到模型部署的完整流程",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：資料治理、測試設計與部署後監測同屬模型生命週期。時間序列與群組數據須按情境切分，並保留獨立測試資料。流程六步中，第一與第六步最容易被忽略，卻最影響成敗。",
+            "pages": [
+              16
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "第一步：把現實問題化為具體且可量度的任務。例如預測學校食堂每天的午餐需求——團隊須先決定預測對象、資料收集時段、評估方式及使用結果的實際目的。",
+            "pages": [
+              16
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "第二步：取得具法律及倫理基礎的資料，檢查遺漏、重複、格式不一致、極端值及樣本代表性，必要時取得有效同意。",
+            "pages": [
+              16
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "第三步：劃分訓練、驗證和測試資料。常見的 70%／15%／15% 只是一種參考比例，不是工業界所有問題都必須採用的規定。",
+            "pages": [
+              16
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "關鍵陷阱：假如預測未來月份的需求，訓練集應以較早期資料為主，並以較近期資料驗證，避免用未來資訊預測過去。如果同一病人有多次紀錄，亦須防止該病人的資料同時出現在訓練及測試集而誇大效能。",
+            "pages": [
+              16
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "第四至六步：選擇模型並調整超參數；以未用作調參的測試資料進行最終評估；部署後監測資料分佈改變、追蹤錯誤及適時重新訓練。部署不代表項目結束，因為現實環境、設備及使用者行為都可能持續改變。",
+            "pages": [
+              16
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "R1 的排序題與短答題都以這六步為基礎。R3 的方案亦要求你交代流程，這裡是直接可用的框架。",
+            "pages": [
+              16
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "以「預測學生輟學風險」為例：定義問題（預測甚麼、以甚麼標準判斷成功）；收集資料（出席、成績、輔導紀錄，並處理缺漏）；訓練模型；以未見過的學年資料測試；部署給輔導老師使用，並設人手覆核；監察表現，資料環境改變時重訓。若第六步缺失，模型可能在數月後靜靜失效。",
+            "pages": [
+              16
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「先寫程式再想問題」→ 定義問題與成功標準必須先行。②「訓練完即完成」→ 部署後要監察與維護。",
+            "pages": [
+              16
+            ],
+            "group": 3
+          },
+          {
+            "heading": "常見誤解",
+            "text": "③「模型一次訓練永久有效」→ 資料分佈改變會令表現下降。",
+            "pages": [
+              16
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "常考步驟排序與「哪一步最重要」的短答。標準答案框架：定義問題 → 收集與清理資料 → 訓練 → 測試→ 部署 → 監察與重訓。",
+            "pages": [
+              16
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "資訊洩漏是常見錯誤：反覆用同一測試集調參，等於把測試資料間接餵給模型。正確做法是分為訓練、驗證、測試三部分，測試集只在最後使用一次。",
+            "pages": [
+              16
+            ],
+            "group": 5
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 問題要先化為可量度的任務",
+            "pages": [
+              17
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 70/15/15 只是參考比例，非硬性規定",
+            "pages": [
+              17
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 時間序列要按時間切分，防止資料洩漏",
+            "pages": [
+              17
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 部署後仍要持續監測與重新訓練",
+            "pages": [
+              17
+            ],
+            "group": 6
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              17
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "訓練集／驗證集／測試集 Training / Validation / Test set",
+            "pages": [
+              17
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "資料洩漏 Data leakage",
+            "pages": [
+              17
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "超參數 Hyperparameter",
+            "pages": [
+              17
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "泛化 Generalization",
+            "pages": [
+              17
+            ],
+            "group": 7
+          }
+        ]
+      },
+      {
+        "id": "2.4",
+        "title": "損失函數、學習率與過擬合",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：訓練與驗證損失的差距可提供欠擬合、過擬合或不穩定的線索，但並非單一診斷標準。三個概念連成一條線：用損失函數衡量、用學習率調整、用訓練與測試的差距判斷是否過擬合。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "損失函數（Loss Function）量度模型預測與目標的差距。訓練程序通常透過梯度下降及其變體調整參數，力求降低適當定義的訓練損失。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "學習率決定每次更新的幅度：過大時，訓練可能震盪或無法收斂；過小時，訓練可能非常緩慢。實際診斷須綜合觀察曲線、資料批次及優化器，而不能只靠某一張圖斷定原因。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "欠擬合（Underfitting）是模型連訓練資料中有用的規律也未學好，可能因為模型能力不足、特徵欠佳或訓練不充分。過擬合（Overfitting）則是模型過於貼合訓練集的偶然細節，在新資料上的表現變差。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "典型跡象：訓練損失持續下降，而驗證損失在某一階段不再改善。但兩條曲線的關係也會因資料增強、正則化和量度方式而有所不同。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "改善方法：使用更多且更具代表性的資料、資料增強、模型簡化、權重正則化、Dropout 或早停法（Early Stopping）。早停法依驗證集指標決定何時停止訓練，但判斷時通常會設定合理的耐心週期，而不是曲線反彈一次就立即終止。",
+            "pages": [
+              17
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "損失曲線是理解機器學習過程最直觀的工具。R1 常以「訓練分數高、測試分數低」的情境考查判斷力。",
+            "pages": [
+              17
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "假設模型預測測驗分數：損失函數計出預測與實際的差距；學習率決定每次調整參數的幅度；如果訓練集誤差持續下降但測試集誤差回升，就是過擬合的訊號。改善方法包括增加資料、降低模型複雜度、使用正則化與早停，以及確保測試集真正獨立。",
+            "pages": [
+              17
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「訓練誤差越低越好」→ 訓練誤差過低往往意味著記住了訓練樣本。②「學習率只是速度設定」→ 學習率過大會造成震盪、過小則收斂太慢，直接影響能否收斂。③「過擬合只出現在小資料」→ 大資料但重複樣本多時亦會出現。",
+            "pages": [
+              18
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "會給一段訓練與測試表現的描述，問發生甚麼問題及可行改善方法。答題關鍵詞：訓練與測試的差距、過擬合、正則化、資料獨立。",
+            "pages": [
+              18
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "診斷流程可標準化：看訓練與驗證曲線的走勢，若訓練持續下降而驗證回升，即為過擬合；若兩者都高，可能是欠擬合或特徵不足。答題時寫出這個判讀邏輯會更完整。",
+            "pages": [
+              18
+            ],
+            "group": 5
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 損失＝預測與目標的差距",
+            "pages": [
+              18
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 學習率太大震盪、太小緩慢",
+            "pages": [
+              18
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 欠擬合＝學不到；過擬合＝背細節",
+            "pages": [
+              18
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 改善：更多代表性資料、正則化、Dropout、早停法",
+            "pages": [
+              18
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 診斷要看多項證據，不能只看一張圖",
+            "pages": [
+              18
+            ],
+            "group": 6
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              18
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "損失函數 Loss function",
+            "pages": [
+              18
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "學習率 Learning rate",
+            "pages": [
+              18
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "梯度下降 Gradient descent",
+            "pages": [
+              18
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "早停法 Early stopping",
+            "pages": [
+              18
+            ],
+            "group": 7
+          }
+        ]
+      },
+      {
+        "id": "2.5",
+        "title": "分類指標、混淆矩陣與實際風險",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：混淆矩陣區分真陽性、假陽性、真陰性與假陰性；應根據任務成本選擇指標，而非只看準確率。混淆矩陣把錯誤拆成兩類，讓你按情境決定要減少哪一類錯誤。",
+            "pages": [
+              18
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "分類模型常使用混淆矩陣統計真正例、假正例、真負例及假負例。",
+            "pages": [
+              19
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "四個常用指標：準確率（Accuracy）是全部預測中正確的比例；精確率（Precision）關心系統判為正例時有多少是真的；召回率（Recall）關心真正正例中有多少被找到；F1 分數則兼顧精確率與召回率。",
+            "pages": [
+              19
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "關鍵陷阱：當正例非常罕見時，模型即使全部預測為負例，也可能有很高的準確率。因此只報告準確率往往不足。",
+            "pages": [
+              19
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "以交通意外風險警報作例：漏報風險可能造成安全問題，誤報過多則可能令操作員疲於應付。哪個指標更重要取決於真實情境及錯誤成本。",
+            "pages": [
+              19
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "公平性亦要納入考量：如果模型在不同人群、地區或設備類型上的錯誤率不同，研究者應調查原因並審慎改善，而不是只展示整體平均分數。",
+            "pages": [
+              19
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "R1 很常考「應該提高精確率還是召回率」。要答對，必須先判斷錯誤的後果，而不是背定義。",
+            "pages": [
+              19
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "以校園傳染病篩查為例：漏檢（有病但判定為無病）會導致擴散，誤報（無病但判定為有病）只造成額外檢查與焦慮。因此應提高召回率，接受較多誤報，之後以覆檢排除。相反，若系統用於發出正式的紀律警告，則應提高精確率，避免錯誤指控。",
+            "pages": [
+              19
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「準確率高即代表系統好」→ 在類別極不平衡時，準確率會誤導。②「兩類錯誤可以同時減到最低」→ 一般存在取捨。③「指標與情境無關」→ 指標選擇必須由後果決定。",
+            "pages": [
+              19
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "情境題：給出系統用途，問應優先降低哪一類錯誤及原因。答題框架：先講後果（人命、金錢、名譽），再對應召回率或精確率。",
+            "pages": [
+              19
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "除準確率、精確率與召回率，亦常提及 F1（兩者的平衡指標）與失誤成本加權。答題時指出「指標須配合應用後果」是關鍵得分點。",
+            "pages": [
+              19
+            ],
+            "group": 5
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 混淆矩陣＝真正例／假正例／真負例／假負例",
+            "pages": [
+              20
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 預測正例準不準＝精確率；找得到多少正例＝召回率",
+            "pages": [
+              20
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 正例罕見時準確率會誤導",
+            "pages": [
+              20
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 指標選擇取決於錯誤成本，並要考慮公平性",
+            "pages": [
+              20
+            ],
+            "group": 6
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              20
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "混淆矩陣 Confusion matrix",
+            "pages": [
+              20
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "精確率 Precision",
+            "pages": [
+              20
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "召回率 Recall",
+            "pages": [
+              20
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "F1 分數 F1 score",
+            "pages": [
+              20
+            ],
+            "group": 7
+          }
+        ]
+      },
+      {
+        "id": "2.6",
+        "title": "神經網絡與深度表示學習",
+        "blocks": [
+          {
+            "heading": "本節要點",
+            "text": "本節要點：多層表示學習使用參數矩陣及非線性轉換；神經網絡是受生物啟發的計算模型，並不等同真實神經系統。表示學習的意思是：特徵不再全由人設計，而是由多層結構自動學出來。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "人工神經網絡由可學習的參數和一連串運算構成，典型設計包含輸入、隱藏處理及輸出。每層可透過線性變換、啟動函數、正規化或注意力運算建立新的表示。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "不同任務可使用不同輸出方式：回歸直接輸出連續數值、二元分類輸出分數或機率、多類別分類才常見Softmax。因此並非所有神經網絡的輸出層都必須使用 Softmax。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "深度表示學習的長處是能從資料中學得不同抽象層次的特徵。例如圖像處理可由局部邊緣逐步形成形狀與高階語義。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "重要提醒：這只是理解模型的一個有用教學例子，不能假定每個神經元都對應人類可命名的單一概念。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "正文",
+            "text": "模型仍可能對資料分佈改變、視覺干擾及惡意輸入十分敏感。",
+            "pages": [
+              20
+            ],
+            "group": 0
+          },
+          {
+            "heading": "為甚麼要學這個",
+            "text": "「深度」的意義與多層結構的優缺點，是 R1 概念題的核心。同時要能解釋為甚麼層數不是越多越好。",
+            "pages": [
+              20
+            ],
+            "group": 1
+          },
+          {
+            "heading": "拆解一個例子",
+            "text": "以語音辨識為例：最底層學到聲音的頻率變化；中間層組合出音節；再上一層對應到詞語；最後一層組合成句子。每層學到的東西由具體到抽象。若資料量不足而層數過多，模型會記住訓練樣本的細節，導致換人、換口音就辨認失敗。",
+            "pages": [
+              20
+            ],
+            "group": 2
+          },
+          {
+            "heading": "常見誤解",
+            "text": "①「層數越多表現越好」→ 需要相應的資料與運算資源，否則更易過擬合。②「深度學習模仿人腦運作」→ 只是名稱上的借用，運算方式與生物神經系統不同。③「深度學習完全免去特徵工程」→ 只是把工作轉移到網路結構與資料表示之上。",
+            "pages": [
+              20
+            ],
+            "group": 3
+          },
+          {
+            "heading": "R1 會怎樣考",
+            "text": "會問深度學習「深」在哪裡、某一層大約學到甚麼，或解釋層數與過擬合的關係。關鍵詞：多層、由簡單到抽象、表示學習。",
+            "pages": [
+              20
+            ],
+            "group": 4
+          },
+          {
+            "heading": "深入一點",
+            "text": "表示學習的代價是可解釋性下降，因此高風險場景常配合顯著圖等解釋方法，並保留人手覆核。這條「能力與問責的張力」是倫理題的常見切入點。",
+            "pages": [
+              21
+            ],
+            "group": 5
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 神經網絡＝可學習參數＋一連串運算",
+            "pages": [
+              21
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 不同任務用不同輸出層（不是一律 Softmax）",
+            "pages": [
+              21
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 深層模型學的是抽象統計特徵",
+            "pages": [
+              21
+            ],
+            "group": 6
+          },
+          {
+            "heading": "重點記憶",
+            "text": "● 對資料分佈改變與惡意輸入敏感",
+            "pages": [
+              21
+            ],
+            "group": 6
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "中文 English",
+            "pages": [
+              21
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "神經網絡 Neural network",
+            "pages": [
+              21
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "啟動函數 Activation function",
+            "pages": [
+              21
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "Softmax Softmax",
+            "pages": [
+              21
+            ],
+            "group": 7
+          },
+          {
+            "heading": "中英詞彙表",
+            "text": "對抗輸入 Adversarial input",
+            "pages": [
+              21
+            ],
+            "group": 7
+          }
+        ]
+      }
+    ]
+  }
+}</script>
+<script id="lesson-data" type="application/json">[
+  {
+    "id": "hierarchy",
+    "section": "2.1",
+    "title": "AI、ML、DL、LLM 的包含關係",
+    "match": "人工智能是|大型語言模型|從屬關係|AI 等於|AI 就是|所有 AI|語言模型",
+    "explain": [
+      "先看最大的範圍。AI 包括讓系統搜尋、推理、規劃、辨認和生成的方法。當某一部分能力由資料訓練出來，就進入機器學習 ML 的範圍。",
+      "ML 中使用多層神經網絡學習表示的方法屬於深度學習 DL。現代 LLM 通常用這條路線學習語言。包含關係不表示每個 AI 專案都需要走到最內層。"
+    ],
+    "example": "自動計算還書期限可以使用日期規則。辨認手寫字可以用機器學習。整理長篇文章可以使用 LLM。先看任務，再選方法。",
+    "diagram": "hierarchy"
+  },
+  {
+    "id": "depth",
+    "section": "2.1",
+    "title": "深度、層數與參數有甚麼分別？",
+    "match": "深度學習中的|深度架構|深度學習必然|資料少|多個可學習|參數規模|性能取決",
+    "explain": [
+      "一層接收上一層的數值，經過可學習的運算，再交出新的表示。深度描述這些處理層的深淺。參數則是訓練時要調整的數值，例如權重。",
+      "兩個模型可以有相同層數，但每層的寬度和參數量不同。層數、參數量、資料品質、訓練方法和評估條件要一起看，才能比較表現。"
+    ],
+    "example": "把模型想成多站處理流程。站數相同，每站的人數與設備仍可不同。這個比喻幫助區分深度與規模，實際模型仍要用資料測試。",
+    "diagram": "layers"
+  },
+  {
+    "id": "cnn",
+    "section": "2.1",
+    "title": "CNN 怎樣找局部圖案？",
+    "match": "卷積|CNN",
+    "explain": [
+      "卷積神經網絡會用可學習的濾波器，在輸入的不同位置執行局部運算。相同濾波器在多處使用，有助找出相似的局部特徵。",
+      "較前面的層可能對邊緣或紋理有反應，後面的層再組合特徵。這是教學示意，實際特徵需要分析模型才能判讀。"
+    ],
+    "example": "辨認手寫數字時，先找短線、彎角，再把它們組合成有用特徵。圖中的小窗代表局部觀察範圍。",
+    "diagram": "cnn"
+  },
+  {
+    "id": "rnn",
+    "section": "2.1",
+    "title": "RNN 怎樣保留前文線索？",
+    "match": "循環|RNN",
+    "explain": [
+      "循環神經網絡按序列逐步處理輸入。每一步會同時使用當前輸入和上一個隱藏狀態，再更新狀態。",
+      "可以把狀態理解成不斷更新的數值筆記。它會壓縮先前資訊，未必能保留所有很久以前的細節。"
+    ],
+    "example": "讀到「今天下雨，所以帶……」時，前文狀態可為接下來的預測提供線索。",
+    "diagram": "rnn"
+  },
+  {
+    "id": "transformer",
+    "section": "2.1",
+    "title": "Transformer 的注意力在做甚麼？",
+    "match": "Transformer",
+    "explain": [
+      "注意力讓模型計算不同位置的資訊對當前位置有多大作用，再加權組合這些資訊。",
+      "它能建立跨位置的關聯。關聯強弱來自計算，不能直接當成模型具有人的理解或意識。模組三會進一步學習其運作。"
+    ],
+    "example": "句子中後面的詞可以利用較前面提過的人物或物件線索，圖上的連線代表資訊關聯。",
+    "diagram": "attention"
+  },
+  {
+    "id": "selection",
+    "section": "2.1",
+    "title": "怎樣選合適的方法？",
+    "match": "選型|資料量|推論成本|拆解|常見誤解|為甚麼要學|R1 會|特徵工程",
+    "explain": [
+      "先說清楚輸入、輸出和成功標準，再檢查可用資料量、解釋需求及運算成本。從能完成任務的方案開始比較。",
+      "教材中的選型建議是判斷線索。實際選擇仍要以同一任務、獨立資料和合適指標測試。"
+    ],
+    "example": "小型表格資料的預測任務，可以先試線性回歸或決策樹。大量影像的辨認任務，可比較深度模型。",
+    "diagram": "selection"
+  },
+  {
+    "id": "supervised",
+    "section": "2.2",
+    "title": "有輸入，也有目標答案",
+    "match": "(?<!非)監督式學習|有標籤|有目標答案|訓練訊號|標註成本|R1 由情境",
+    "explain": [
+      "每個訓練例子有輸入 x 和目標 y。模型先猜，再按照目標量度誤差，訓練程序藉此調整參數。",
+      "分類的目標是類別，回歸的目標是連續數值。標籤錯誤或樣本缺乏代表性，會影響模型學到的規律和新資料表現。"
+    ],
+    "example": "電郵文字配上「垃圾／正常」是分類資料。房屋面積、位置配上成交價是回歸資料。",
+    "diagram": "supervised"
+  },
+  {
+    "id": "tree",
+    "section": "2.2",
+    "title": "決策樹逐步按條件分支",
+    "match": "決策樹",
+    "explain": [
+      "決策樹在節點檢查一項條件，按結果進入分支，最後到達葉節點作出預測。訓練程序會根據資料選擇分割方式。",
+      "圖中的條件和門檻是教學示意。真正模型的條件需要由訓練資料學得。決策樹可以用於分類，也可以用於回歸。"
+    ],
+    "example": "把已標記的郵件用來訓練，模型可能學到先檢查可疑連結，再看其他特徵。",
+    "diagram": "tree"
+  },
+  {
+    "id": "svm",
+    "section": "2.2",
+    "title": "支持向量機的間隔",
+    "match": "支持向量機",
+    "explain": [
+      "在這個簡化的二維分類例子中，SVM 尋找能分開兩類樣本、並令最近樣本與分界之間的間隔盡量大的分界。",
+      "靠近間隔邊界、影響分界位置的訓練樣本稱為支持向量。圖示使用可直線分開的資料，實際 SVM 也有軟間隔及核方法等設計。"
+    ],
+    "example": "藍點和橙點代表兩類訓練資料。虛線之間是示意間隔，被圈起的點靠近間隔邊界。",
+    "diagram": "svm"
+  },
+  {
+    "id": "regression",
+    "section": "2.2",
+    "title": "線性回歸預測數值",
+    "match": "線性回歸|房價預測",
+    "explain": [
+      "最簡單的單一特徵線性回歸，用 ŷ = wx + b 表示輸入和預測的關係。訓練會調整斜率 w 和截距 b。",
+      "資料點未必全落在線上。圖中點到預測線的垂直差距，是用來理解預測誤差的示意。多個特徵時會有多個權重。"
+    ],
+    "example": "用房屋面積估計價格時，面積是輸入，價格是目標。真實價格也受地點、樓齡等因素影響。",
+    "diagram": "regression"
+  },
+  {
+    "id": "unsupervised",
+    "section": "2.2",
+    "title": "沒有目標標籤，也能找結構",
+    "match": "非監督|無標籤|沒有標籤|未標籤|分群結果",
+    "explain": [
+      "沒有提供每筆資料應該輸出哪個類別，仍可以分析資料的結構、表示或異常模式。不同方法的目標不同。",
+      "分群得到的是資料在所選特徵下的分組。群組叫甚麼、是否有實際用途，需要結合背景資料判讀。"
+    ],
+    "example": "把家長查詢按文字特徵分群後，人再檢查哪些群與交通、午膳或校曆有關。",
+    "diagram": "clusters"
+  },
+  {
+    "id": "kmeans",
+    "section": "2.2",
+    "title": "K-Means 的分群過程",
+    "match": "K-Means",
+    "explain": [
+      "先指定群數 K 和初始中心。把每個樣本分配到最近的中心，再用各群樣本的平均位置更新中心，重複這兩步。",
+      "這種方法使用距離準則。非監督式學習還有其他目標與方法，不能把所有非監督式方法都等同 K-Means。"
+    ],
+    "example": "圖中的兩群只表示特徵空間中的接近程度。群數、特徵尺度和初始中心都可能影響結果。",
+    "diagram": "kmeans"
+  },
+  {
+    "id": "pca",
+    "section": "2.2",
+    "title": "PCA 保留主要變異方向",
+    "match": "PCA|主成分",
+    "explain": [
+      "把資料看成特徵空間中的點。PCA 尋找資料變異較大的方向，再把資料投影到選取的較少方向上。",
+      "從二維保留一維時，沿保留方向的位置仍在，垂直方向的差異被捨去。保留較多變異也不保證對每個下游任務都最好。"
+    ],
+    "example": "斜向分佈的點投影到主方向上，還可分辨沿該方向的遠近，但無法只靠一維數值還原每個點。",
+    "diagram": "pca"
+  },
+  {
+    "id": "rl",
+    "section": "2.2",
+    "title": "強化學習看長期回報",
+    "match": "強化學習|AlphaGo|獎勵試錯|互動取回饋",
+    "explain": [
+      "智能體觀察環境，選擇行動，收到獎勵和新的狀態，再更新策略。一次行動的回報可能延後出現，因此要考慮長期累積回報。",
+      "互動需要成本，也可能帶來風險，故常先在模擬環境中測試。AlphaGo 結合多種方法，教材也提醒探索不保證得到最優策略。"
+    ],
+    "example": "機械人繞路可能暫時較慢，卻能避免碰撞並完成搬運。只看眼前一步，可能選錯策略。",
+    "diagram": "rl"
+  },
+  {
+    "id": "reward",
+    "section": "2.2",
+    "title": "獎勵與真正目標要對齊",
+    "match": "回饋設計|獎勵|目標錯配|試錯成本|試錯安全",
+    "explain": [
+      "訓練程序根據實際設定的獎勵優化策略。若只獎勵速度，智能體可能學到快速但危險的做法。",
+      "需把真正目標轉成合適的回饋，加入安全約束，並在可控制的環境觀察是否出現投機行為。標註資料的成本和與環境試錯的成本也要分開考慮。"
+    ],
+    "example": "搬運任務同時考慮完成貨物、碰撞懲罰和安全限制。增加一項獎勵仍須測試其實際效果。",
+    "diagram": "reward"
+  },
+  {
+    "id": "mixed",
+    "section": "2.2",
+    "title": "同一專案可以組合不同範式",
+    "match": "串成|多階段|一個專案|一種範式|實務上常",
+    "explain": [
+      "先探索資料有哪些結構，再建立有答案的預測任務，最後在適合互動的模擬環境優化決策，是教材提供的一種組合。",
+      "各階段使用的訓練訊號不同。是否需要三種都用，要看問題、資料與安全條件。"
+    ],
+    "example": "客戶行為分群 → 送貨時間預測 → 模擬倉庫路線決策。",
+    "diagram": "mixed"
+  },
+  {
+    "id": "lifecycle",
+    "section": "2.3",
+    "title": "完整六步，從問題到持續監測",
+    "match": "第一步|第四至六步|流程六步|生命週期|答題框架|標準答案框架|R1 的|R1 考|問題先|問題要先",
+    "explain": [
+      "先定義要解決的問題及成功標準，再取得、清理資料。切分資料後，才進行模型選擇、訓練與超參數調整。",
+      "方案選定後用獨立測試集作最終評估，再部署、監測與適時重訓。圖中把六個步驟分開，方便看清各自工作。"
+    ],
+    "example": "食堂需求預測要先決定預測哪一天、哪一餐和用甚麼誤差衡量。上線後餐單改變，也要檢查模型是否仍合用。",
+    "diagram": "lifecycle"
+  },
+  {
+    "id": "governance",
+    "section": "2.3",
+    "title": "清理資料，也要檢查取得方式",
+    "match": "第二步|資料治理|缺漏|遺漏|有效同意|收集資料",
+    "explain": [
+      "資料清理要檢查缺漏、重複、格式、極端值和代表性。每一項都可能改變模型學到的規律。",
+      "同時確認資料取得與用途的法律和倫理基礎，按情況取得有效同意。技術上能讀取資料，仍要檢查是否適合用於這個任務。"
+    ],
+    "example": "午餐紀錄若把同一天重複算兩次，或只記錄晴天，預測就可能出現偏差。",
+    "diagram": "data"
+  },
+  {
+    "id": "sets",
+    "section": "2.3",
+    "title": "訓練、驗證、測試的分工",
+    "match": "第三步|70%|訓練、驗證|第五步|最終評估|三部分|三分|切分比例|70/15/15",
+    "explain": [
+      "訓練集用來學參數，驗證集用來比較模型和調整超參數。選好方案後，用未參與調整的測試集估計新資料表現。",
+      "70／15／15 是參考比例。切分方式還要配合時間、群組和實際部署用途，比例相同也可能切分錯誤。"
+    ],
+    "example": "練習題用來學方法，模擬卷用來比較讀書方案，最後保留一份未看過的試卷作最終評估。",
+    "diagram": "sets"
+  },
+  {
+    "id": "leak",
+    "section": "2.3",
+    "title": "資料洩漏怎樣令分數失真？",
+    "match": "陷阱|洩漏|同一病人|同一實體|測試集可以|測試集的使用|反覆",
+    "explain": [
+      "洩漏使模型在評估前，直接或間接得到本來不應知道的資訊。常見情況包括樣本重疊、未來資訊和透露答案的特徵。",
+      "若要估計對新病人或新學生的表現，同一人的相關紀錄應按群組處理。反覆依測試成績調方案，也會使最後分數過度樂觀。"
+    ],
+    "example": "預測明天午餐銷量時，把明天收市後的總收入當成輸入，就把預測時拿不到的線索放進資料。",
+    "diagram": "leak"
+  },
+  {
+    "id": "hyper",
+    "section": "2.3",
+    "title": "參數與超參數分別由誰調整？",
+    "match": "第四步|超參數",
+    "explain": [
+      "參數是訓練程序從資料調整的值，例如線性模型的權重。超參數是控制模型或訓練方式的設定，例如學習率和決策樹深度上限。",
+      "用訓練資料更新參數，用驗證資料比較超參數設定。最終測試資料保留到選型完成之後。"
+    ],
+    "example": "試不同的樹深度上限，再比較驗證表現。把選定模型交給獨立測試集評估。",
+    "diagram": "hyper"
+  },
+  {
+    "id": "deploy",
+    "section": "2.3",
+    "title": "部署之後仍有工作",
+    "match": "第六步|部署|分佈改變|重新訓練|重訓",
+    "explain": [
+      "模型學到的是訓練資料中的規律。使用環境、設備或行為改變後，原來規律可能失效。",
+      "上線後持續追蹤錯誤、資料分佈和不同群組的表現，記錄版本，找到原因後評估是否重訓及重新部署。"
+    ],
+    "example": "食堂改餐單後模型持續低估需求，先檢查資料和用途變化，再用新資料評估更新方案。",
+    "diagram": "deploy"
+  },
+  {
+    "id": "loss",
+    "section": "2.4",
+    "title": "把猜錯的程度算成損失",
+    "match": "損失函數|梯度下降|損失＝",
+    "explain": [
+      "模型先產生預測，再用損失函數量度它和目標的差距。不同任務可以採用不同損失，損失的數值要連同定義理解。",
+      "梯度指出損失對參數的局部變化方向。梯度下降沿相反方向更新參數，學習率控制更新幅度。"
+    ],
+    "example": "教學例子使用平方誤差。預測 100 份，實際 120 份，單筆平方誤差是 (100 − 120)² = 400。這只是其中一種損失。",
+    "diagram": "loss"
+  },
+  {
+    "id": "rate",
+    "section": "2.4",
+    "title": "學習率控制每步更新幅度",
+    "match": "學習率",
+    "explain": [
+      "相同梯度下，學習率較大，參數每步移動較多。步幅過大可能跨過較低損失的位置，反覆震盪甚至發散。",
+      "步幅太小可能學得很慢。實際診斷仍要同時看資料批次、優化器與曲線，單一圖形只能提供線索。"
+    ],
+    "example": "在簡化損失 L(w)=w² 上，更新式是 w ← w − η·2w。下方可比較不同學習率的更新。",
+    "diagram": "rate"
+  },
+  {
+    "id": "fit",
+    "section": "2.4",
+    "title": "欠擬合、合適與過擬合",
+    "match": "欠擬合|過擬合|典型跡象|判讀規則|診斷流程|訓練誤差越低|診斷要|損失曲線",
+    "explain": [
+      "欠擬合時，連訓練資料的有用規律都未學好。可能原因包括模型能力不足、特徵欠佳或訓練不充分。",
+      "過擬合時，模型過度貼合訓練資料的偶然細節，新資料表現變差。訓練損失下降、驗證損失不再改善是典型線索，仍須排查其他原因。"
+    ],
+    "example": "只背熟練習題的答案，遇到新題就失分，可幫助理解過擬合。真正模型要用獨立資料與適當指標評估。",
+    "diagram": "fit"
+  },
+  {
+    "id": "remedies",
+    "section": "2.4",
+    "title": "改善方法各自在做甚麼？",
+    "match": "改善方法|為降低|正則化|Dropout|資料增強",
+    "explain": [
+      "更多且有代表性的資料擴大學習範圍。資料增強對樣本作合理變換。簡化模型限制可擬合的複雜程度。",
+      "權重正則化在訓練目標中限制部分參數行為。Dropout 在訓練時隨機停用部分單元，減少過度依賴特定組合。方法與強度仍需驗證。"
+    ],
+    "example": "手寫數字可做合理小幅平移。把數字翻轉到改變意思，則可能製造錯誤標籤，增強方式要配合任務。",
+    "diagram": "remedies"
+  },
+  {
+    "id": "early",
+    "section": "2.4",
+    "title": "早停與耐心週期",
+    "match": "早停|Early Stopping|耐心",
+    "explain": [
+      "每輪訓練後觀察驗證指標，記住表現最好的版本。若連續若干輪沒有足夠改善，再按設定停止。",
+      "耐心週期讓訓練容許短暫波動。驗證指標用來選擇，獨立測試集留作最終評估。"
+    ],
+    "example": "驗證損失為 0.50、0.40、0.42、0.39。第三輪反彈一次，第四輪仍可能改善，因此要看設定與後續走勢。",
+    "diagram": "early"
+  },
+  {
+    "id": "learning",
+    "section": "2.4",
+    "title": "訓練曲線與資料量學習曲線",
+    "match": "資料量增加|資料增加|泛化能力|Validation Loss|獨立資料",
+    "explain": [
+      "訓練曲線常以訓練輪次作橫軸，觀察訓練過程。這裡的資料量學習曲線則改變訓練樣本量，再比較驗證表現。",
+      "增加資料後改善明顯，提示資料覆蓋可能不足。增加後仍差，還要檢查特徵、標籤、容量和訓練設定。這些都是診斷線索。"
+    ],
+    "example": "練習涵蓋更多不同題型後，新題表現提升，能幫助理解增加代表性資料的價值。",
+    "diagram": "learning"
+  },
+  {
+    "id": "matrix",
+    "section": "2.5",
+    "title": "先固定正例，再看四格",
+    "match": "混淆矩陣|真正例|真陽性",
+    "explain": [
+      "先定義實際正例，例如「實際存在問題」。再交叉比較實際類別與模型預測，得到 TP、FP、FN、TN。",
+      "TP 是有問題且被標記，FP 是正常卻被標記，FN 是有問題卻漏掉，TN 是正常且沒有被標記。實際類別須由可靠標準確認。"
+    ],
+    "example": "下方數字是教學情境。修改四格可即時計算指標，觀察誤報與漏報的影響。",
+    "diagram": "matrix"
+  },
+  {
+    "id": "metrics",
+    "section": "2.5",
+    "title": "四個指標的分母不同",
+    "match": "準確率|精確率|召回率|F1|Accuracy|Precision|Recall",
+    "explain": [
+      "Accuracy 看全部樣本答對多少。Precision 的分母是全部預測正例，問警報有多準。Recall 的分母是全部實際正例，問找回多少。",
+      "F1 是 Precision 和 Recall 的調和平均。用四格寫成 F1=2TP／(2TP+FP+FN)，能看出兩類錯誤都會影響它。分母為零時須說明處理方式。"
+    ],
+    "example": "TP=8、FP=2、FN=12、TN=78 時，Accuracy=86%，Precision=80%，Recall=40%，F1 約為 53.3%。公式與演算屬教學補充。",
+    "diagram": "matrix"
+  },
+  {
+    "id": "cost",
+    "section": "2.5",
+    "title": "從錯誤後果選指標與閾值",
+    "match": "成本|罕見|不平衡|交通意外|篩查|篩檢|紀律|指控|取捨|R1|為甚麼要學|後果分析",
+    "explain": [
+      "漏報嚴重時，要特別留意 Recall。誤報造成嚴重後果時，要特別留意 Precision。還要安排合適的覆核程序。",
+      "改變閾值會改變被判為正例的人數，也會改變兩類錯誤。成本矩陣把不同錯誤的代價寫清楚，再比較總成本。"
+    ],
+    "example": "教學成本單位中，若每次 FP 代價 1、每次 FN 代價 10，FP=2、FN=12 的總成本是 2×1+12×10=122。實際代價須按用途界定。",
+    "diagram": "threshold"
+  },
+  {
+    "id": "fairness",
+    "section": "2.5",
+    "title": "整體平均可能掩蓋群組差異",
+    "match": "公平|群體|不同人群|平均",
+    "explain": [
+      "同一模型可能對不同群組產生不同錯誤率。只看全部樣本平均，可能看不到部分群組承受的風險。",
+      "先看各組樣本量、資料品質和錯誤類型，再調查差異來源。觀察到差異後仍需要分析原因與改善方法。"
+    ],
+    "example": "教學情境中，A 組 100 人漏報 2 人，B 組 20 人漏報 4 人。還要知道各組實際正例數，才能比較漏報率。",
+    "diagram": "fairness"
+  },
+  {
+    "id": "roc",
+    "section": "2.5",
+    "title": "ROC 與 AUROC 看不同閾值",
+    "match": "ROC|AUC|閾值",
+    "explain": [
+      "ROC 以假陽性率 FPR 作橫軸，真陽性率 TPR 作縱軸。移動閾值，就會得到不同位置。TPR 與 Recall 相同，FPR=FP／(FP+TN)。",
+      "AUROC 概括排序能力。實際使用仍要選定閾值，並考慮樣本分佈與錯誤成本。面積較高也不能直接決定最適合的警報門檻。"
+    ],
+    "example": "下方列出固定教學分數，調整閾值時，矩陣與 ROC 點會一起改變。分數僅供示意。",
+    "diagram": "threshold"
+  },
+  {
+    "id": "network",
+    "section": "2.6",
+    "title": "一層怎樣把輸入變成新表示？",
+    "match": "人工神經網絡|可學習參數|輸入|參數矩陣|線性變換",
+    "explain": [
+      "輸入先以數值表示。一層可把輸入乘上權重、加上偏置，再經啟動函數等運算，產生下一層的數值。訓練會更新可學習參數。",
+      "隱藏層中的數值是模型的中間表示。輸出層再按任務產生數值、分數或機率。圖示只畫簡化結構。"
+    ],
+    "example": "把照片像素轉成數值，經隱藏處理後輸出分類分數。每個圓點代表計算單元的示意。",
+    "diagram": "network"
+  },
+  {
+    "id": "activation",
+    "section": "2.6",
+    "title": "啟動函數帶來非線性",
+    "match": "啟動函數|非線性",
+    "explain": [
+      "只有線性變換時，多次組合仍可合併成線性變換。加入非線性運算，模型才可表達更複雜的關係。",
+      "ReLU 是教學例子，f(x)=max(0,x)。負數輸出零，正數原值通過。它只是眾多啟動函數之一。"
+    ],
+    "example": "輸入 −2、0、3 時，ReLU 分別輸出 0、0、3。",
+    "diagram": "activation"
+  },
+  {
+    "id": "outputs",
+    "section": "2.6",
+    "title": "輸出設計配合任務",
+    "match": "輸出方式|Softmax|輸出層",
+    "explain": [
+      "預測價格需要連續數值。二元分類可以輸出分數或機率。互斥多類別分類常把各類分數經 Softmax 轉成總和為一的機率。",
+      "輸出層和損失設計要配合任務。Softmax 是一種常見選擇，分數經轉換後也仍需評估其可靠性。"
+    ],
+    "example": "教學分數 2、1、0 經 Softmax 後約為 66.5%、24.5%、9.0%。這三類在例子中互斥。",
+    "diagram": "outputs"
+  },
+  {
+    "id": "representation",
+    "section": "2.6",
+    "title": "表示學習與特徵工程",
+    "match": "表示學習|抽象|特徵工程|深度表示|圖像處理|語音辨識|每層|神經元|卷積層",
+    "explain": [
+      "特徵是用來描述輸入的資訊。表示學習讓模型透過多層運算，從資料學出對任務有用的中間特徵。",
+      "邊緣、形狀、高階語義是幫助理解的例子。實際特徵可能由很多單元共同表達。人仍需設計資料表示、網絡、訓練目標與評估。"
+    ],
+    "example": "辨認窗戶時，可以用「線條 → 窗框 → 物件」理解組合過程，但無法據此認定某一神經元就只代表窗戶。",
+    "diagram": "representation"
+  },
+  {
+    "id": "biology",
+    "section": "2.6",
+    "title": "人工神經網絡與生物神經系統",
+    "match": "生物|人腦|神經系統",
+    "explain": [
+      "人工神經網絡受到生物概念啟發，但課堂中的單元通常是對數值執行運算的計算組件。",
+      "理解人工模型時，應回到輸入、參數、運算、目標和評估。由名稱相似，無法推出它與真實神經系統有相同運作或意識。"
+    ],
+    "example": "圓點與連線是模型運算的示意，沒有呈現真實神經細胞的完整生物機制。",
+    "diagram": "network"
+  },
+  {
+    "id": "interpret",
+    "section": "2.6",
+    "title": "能力與可解釋性一起考慮",
+    "match": "可解釋|顯著圖|問責|設計階段|替代模型|決策記錄",
+    "explain": [
+      "模型預測有用時，仍可能需要向使用者解釋依據。複雜表示往往較難直接逐項解讀，因此高風險用途要在設計時考慮解釋與覆核。",
+      "顯著圖可提示輸入哪些位置對輸出敏感，替代模型可提供近似解釋。這些解釋有各自限制，需要配合決策記錄與人手判斷。"
+    ],
+    "example": "影像上被高亮的位置可以供專業人員檢查，還要確認模型是否利用了背景標記等無關線索。",
+    "diagram": "interpret"
+  },
+  {
+    "id": "adversarial",
+    "section": "2.6",
+    "title": "輸入改變會怎樣影響模型？",
+    "match": "敏感|分佈|惡意|對抗|視覺干擾|部署|層數越多|資料量不足|過擬合|層數不是",
+    "explain": [
+      "日間訓練的影像模型遇到夜間資料，輸入分佈已改變。惡意輸入則可能刻意利用模型的弱點造成錯判。",
+      "部署時要檢查輸入、監測表現，按用途進行對抗性測試並保留覆核。增加層數仍需相應資料與運算，也要留意過擬合。"
+    ],
+    "example": "比較日間、夜間和有遮擋的獨立樣本，再決定哪些輸入要拒絕或交人覆核。",
+    "diagram": "adversarial"
+  }
+]</script>
 <script>
-const sections = [
-  [
-    "AI、機器學習、深度學習與 LLM 的關係",
-    "13–14",
-    "14–15",
-    [
-      [
-        "概念從屬",
-        "AI 包含機器學習，深度學習是機器學習的一類，現代大型語言模型通常採用深度學習。AI 亦包含搜尋、路徑規劃及規則系統。",
-        "把 AI 當作整間學校，ML 是其中一科，DL 是這科的一個單元，LLM 是單元裏的一種應用模型。",
-        "AI|機器學習 ML|深度學習 DL|大型語言模型 LLM"
-      ],
-      [
-        "深度與表示學習",
-        "深度通常指多個可學習的處理層。教材沒有採用全球統一的三層門檻。",
-        "像工廠的生產線，每一站處理上一站送來的結果。辨認貓的照片時，可以想像先找邊緣，再組合出形狀，最後辨認整體。",
-        "像素|局部邊緣|形狀組合|辨認結果"
-      ],
-      [
-        "CNN、RNN、Transformer",
-        "卷積神經網絡、循環神經網絡及 Transformer 都可用來建立深度架構。",
-        "CNN 像拿放大鏡逐塊找圖案。RNN 像逐字閱讀並帶着前文筆記。Transformer 的注意力可以讓一句話中彼此有關的詞互相提供線索。",
-        "CNN：找局部圖案|RNN：傳遞前文線索|Transformer：注意力連結"
-      ],
-      [
-        "任務配適與選型",
-        "模型表現受資料品質、問題特性及訓練方法影響。選型要考慮資料量、可解釋性和推論成本。",
-        "學校要判斷還書是否逾期，日期規則已足夠。要從舊紀錄預測每日借閱量，可考慮機器學習。",
-        "界定任務|檢視資料與預算|比較可解釋性|試驗合適方案"
-      ]
-    ]
-  ],
-  [
-    "監督式、非監督式及強化學習",
-    "14–15",
-    "15–16",
-    [
-      [
-        "監督式學習",
-        "訓練樣本同時有輸入與目標答案。分類預測類別，回歸預測連續數值。標註品質及代表性會影響泛化。",
-        "老師給你一疊已批改的電郵例子。你可學習辨認垃圾電郵。換成有成交價的房屋紀錄，便可學習預測樓價。",
-        "範例＋答案|訓練|輸入新範例|類別或數值"
-      ],
-      [
-        "決策樹、支持向量機與線性回歸",
-        "三者是教材列出的常見監督式方法。",
-        "決策樹像逐步問是非題再走到結論。支持向量機可以在兩類樣本之間找一條令間隔盡量大的分界線。線性回歸可用一條線估計數值。",
-        "決策樹：逐步分支|SVM：找大間隔分界|線性回歸：估計數值"
-      ],
-      [
-        "非監督式學習與 K-Means",
-        "利用沒有目標標籤的資料尋找群集、資料表示或異常。K-Means 按距離準則分群，群組意義需要用背景資料判讀。",
-        "沒有答案卡時，可以先把水果按顏色或形狀分堆。分群模型也會從資料找相似的組合，群組的意思仍要由人解讀。",
-        "未標籤紀錄|按相似性分群|人解讀群組"
-      ],
-      [
-        "主成分分析（PCA）",
-        "PCA 用線性變換找主要變異方向，減少維度時通常會犧牲部分資訊。",
-        "從側面拍一排高低不同的積木，可以看清高度變化，深度卻被壓成平面。PCA 選的是保留較多變化的方向。",
-        "多個特徵|找主要變異方向|投影至較少維度"
-      ],
-      [
-        "強化學習與目標錯配",
-        "智能體與環境互動並根據獎勵學習策略。獎勵設計及安全試錯很重要，探索也未必得到最優策略。AlphaGo 結合監督學習、強化學習及搜尋。",
-        "像玩遊戲，一次次嘗試不同做法，根據得分調整策略。若獎勵只計速度，智能體可能忽略安全，所以要先想清楚甚麼行為值得得分。",
-        "觀察環境|採取行動|取得獎勵|更新策略"
-      ],
-      [
-        "一個專案混合三種範式",
-        "可先分群探索結構，再做有標籤的預測，最後在模擬環境中優化決策。",
-        "先把顧客按行為分群，再用有答案的紀錄估計送貨時間，最後在模擬倉庫學習揀貨路線。",
-        "非監督：探索|監督：預測|強化：優化決策",
-        true
-      ]
-    ]
-  ],
-  [
-    "從問題定義到模型部署的完整流程",
-    "16–17",
-    "17–18",
-    [
-      [
-        "問題定義與資料治理",
-        "先界定可量度任務、成功標準和用途，再合法及合乎倫理地收集、清理資料。檢查缺漏、重複、格式、極端值及代表性。",
-        "食堂要預測明天需要幾多份午餐。先決定如何衡量誤差，再檢查歷史紀錄有沒有把同一天算兩次。",
-        "定義與衡量|取得與清理資料|檢查代表性"
-      ],
-      [
-        "訓練集、驗證集、測試集",
-        "訓練集用於學參數，驗證集用於選模型及調超參數，獨立測試集用於最終評估。70／15／15 是參考比例。",
-        "平時練習用訓練集。模擬卷用來挑讀書方法。最後用一份從未看過的卷估計實力。",
-        "訓練：學參數|驗證：比較方案|測試：最終評估"
-      ],
-      [
-        "時間切分與群組切分",
-        "預測未來時用較早資料訓練，較新資料用於驗證及測試。同一實體的紀錄須按群組分配。",
-        "用一月至九月預測十月。若要測能否推廣到新學生，同一學生的多筆紀錄要留在同一組。",
-        "較早期間|驗證期間|最終測試期間"
-      ],
-      [
-        "資料洩漏",
-        "重複使用測試集調參、用未來資訊預測過去，或使用透露答案的特徵，都會令評估偏高。",
-        "要預測午餐銷量，若輸入包含當天收市後才有的銷售總額，就等於先拿到答案線索。",
-        "模型預測時可用的資料|獨立測試|估計新資料表現"
-      ],
-      [
-        "部署、監測與重訓",
-        "上線後追蹤錯誤與資料分佈改變，適時重訓。可記錄模型版本、決策及覆核。",
-        "食堂更改餐單後，舊模型連續低估需求。先找出改變源頭，再用新資料評估要否更新。",
-        "部署|監測錯誤|檢查分佈|需要時重訓"
-      ]
-    ]
-  ],
-  [
-    "損失函數、學習率與過擬合",
-    "17–18",
-    "18–20",
-    [
-      [
-        "損失函數與梯度下降",
-        "損失函數量度預測與目標的差距。梯度下降依損失對參數的梯度更新模型。",
-        "估午餐份數時，先量度猜錯多少，再找調高或調低哪個參數才有望減少這個誤差。",
-        "預測|計算損失|找下降方向|更新參數"
-      ],
-      [
-        "學習率",
-        "學習率控制每步更新幅度。太大可能震盪，太小可能進展緩慢。診斷要結合曲線、資料批次與優化器。",
-        "下樓梯時每步跨太遠，可能反覆越過最低點。每步只移一點點，則要很久才到。",
-        "太小：慢|合適：逐步下降|太大：可能震盪"
-      ],
-      [
-        "欠擬合與過擬合",
-        "欠擬合時連訓練資料的有用規律也沒學好。過擬合可能出現訓練損失下降、驗證損失回升。曲線只提供診斷線索。",
-        "練習和模擬卷都得低分，可能連基本方法也未掌握。練習近乎滿分但新題常答錯，可能背熟了練習細節。",
-        "比較訓練／驗證曲線|辨識模式|檢查資料與模型"
-      ],
-      [
-        "改善過擬合與早停",
-        "可增加代表性資料、資料增強、簡化模型、權重正則化、Dropout 或早停。早停依驗證表現，通常設定耐心週期。",
-        "保留模擬卷成績最好的模型版本。允許幾輪波動，再決定是否停止。",
-        "追蹤驗證指標|記住最佳版本|等待耐心週期|適時停止"
-      ],
-      [
-        "獨立評估與學習曲線",
-        "泛化須用獨立資料及符合用途的指標。增加資料後驗證誤差若仍高，可檢查特徵或模型容量。",
-        "給學生更多不同類型的練習後，陌生題成績明顯提升，表示原來的練習覆蓋可能不足。",
-        "改變訓練資料量|比較驗證表現|檢查成因"
-      ]
-    ]
-  ],
-  [
-    "分類指標、混淆矩陣與實際風險",
-    "18–20",
-    "20–21",
-    [
-      [
-        "混淆矩陣",
-        "真正例 TP、假正例 FP、真負例 TN、假負例 FN，由實際與預測結果交叉統計。",
-        "以「需要覆核」作正例。真有問題而被標記是 TP，正常卻被標記是 FP，有問題卻漏掉是 FN，正常且沒有被標記是 TN。",
-        "實際類別|預測類別|四格對照"
-      ],
-      [
-        "準確率、精確率、召回率與 F1",
-        "Accuracy 量度全體答對比例。Precision 在預測正例中找真。Recall 在實際正例中計被找到的比例。F1 是精確率與召回率的調和平均。",
-        "老師收到十張警報，其中八張有問題，精確率是八成。全班其實有二十宗問題，只抓到八宗，召回率是四成。",
-        "全部樣本：Accuracy|所有標記：Precision|實際正例：Recall|兼顧兩者：F1"
-      ],
-      [
-        "類別不平衡與錯誤代價",
-        "當正例罕見時只看準確率容易誤判。正式警告的誤報代價較高，初篩的漏報代價可能較高。應按後果選指標與覆核方式。",
-        "一百宗只有一宗真的有問題。全部判正常可以得 99% 準確率，但唯一的問題被漏掉，召回率為零。",
-        "列出誤報／漏報後果|選擇指標|安排人工覆核"
-      ],
-      [
-        "公平性",
-        "按人群、地區或設備比較錯誤率，調查差異來源。整體平均可能掩蓋部分群組承受較大錯誤風險。",
-        "同一套校園辨識系統在甲課室準確，但在乙課室因光線不同經常漏報。分開看才找得出問題。",
-        "整體表現|分組錯誤率|調查及改善"
-      ],
-      [
-        "ROC 與 AUROC",
-        "ROC 描繪不同閾值下的真陽性率與假陽性率，AUROC 衡量排序能力。實際採用的閾值仍要考慮錯誤成本。",
-        "把所有個案由可疑到不太可疑排好。移動警報分界，看看多抓到幾宗真問題，同時增加多少誤報。",
-        "排序|移動閾值|比較 TPR／FPR|衡量成本",
-        true
-      ]
-    ]
-  ],
-  [
-    "神經網絡與深度表示學習",
-    "20–21",
-    "21–23",
-    [
-      [
-        "輸入層、隱藏層、輸出層",
-        "人工神經網絡由可學習參數與連續運算構成。可使用線性變換、啟動函數、正規化或注意力建立新表示。",
-        "把照片交給多個處理步驟。每步把手上的數字重新組合再交給下一步，最後輸出預測。",
-        "輸入|隱藏處理|輸出"
-      ],
-      [
-        "啟動函數與非線性",
-        "啟動函數可引入非線性，令模型能表示更複雜的關係。",
-        "連做多次線性轉換，合起來仍可寫成一次線性轉換。加入會把負數截成零的 ReLU，曲線便可以出現折角。",
-        "線性變換|非線性啟動|新表示"
-      ],
-      [
-        "輸出方式與 Softmax",
-        "回歸常直接輸出連續數值。二元分類可輸出分數或機率。互斥多類別分類常用 Softmax。",
-        "猜午餐份數需要一個數字。判斷是否垃圾電郵可用一個機率。在三類食物中選一類，可把分數轉為總和為一的機率。",
-        "回歸：數值|二元：分數或機率|多類別：常用 Softmax"
-      ],
-      [
-        "逐層表示與可解釋性",
-        "深層模型可學到抽象程度不同的統計特徵。逐層抽象是教學示意，單個神經元未必對應可命名概念。",
-        "看積木小屋時，你可先看到線條，再看到窗框，最後辨認整間小屋。模型的中間特徵則是很多數值共同表達的。",
-        "局部線條|組合形狀|高階特徵"
-      ],
-      [
-        "分佈改變、人手覆核與部署",
-        "更多層需要相應資料及運算。模型可能受分佈改變或干擾影響，高風險應用可加入解釋工具、輸入驗證、監測及人手覆核。",
-        "只用日間照片訓練的模型，夜間可能出錯。先比較不同光線下的表現，再決定哪些個案要交給人覆核。",
-        "辨識輸入改變|監測表現|評估解釋|人手覆核"
-      ]
-    ]
-  ]
-];
-
+const BOOKS = JSON.parse(document.querySelector('#source-data').textContent);
+const LESSONS = JSON.parse(document.querySelector('#lesson-data').textContent);
 const view = document.querySelector('#view');
-const senior = document.querySelector('#senior');
-let overview = false;
-let zoom = 1;
-
-const element = (tag, text, className) => {
+const gradeControl = document.querySelector('#grade');
+const shortTitles = ['AI、ML、DL 與 LLM', '三種學習範式', '開發與部署', '損失與過擬合', '分類指標', '神經網絡'];
+const colors = ['#286395', '#71609b', '#227a77', '#ac672a', '#457e4b', '#71608c'];
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const el = (tag, text, className) => {
   const node = document.createElement(tag);
-  if (text) node.textContent = text;
+  if (text !== undefined && text !== null) node.textContent = text;
   if (className) node.className = className;
   return node;
 };
-
-function button(label, action, pressed) {
-  const node = element('button', label);
-  if (pressed !== undefined) node.setAttribute('aria-pressed', pressed);
+function makeButton(text, action) {
+  const node = el('button', text);
+  node.type = 'button';
   node.addEventListener('click', action);
   return node;
 }
-
-function diagram(article, points, symbol) {
-  const flow = element('ol', null, 'flow');
-  const items = points.split('|').map(point => {
-    const item = element('li');
-    item.dataset.symbol = symbol;
-    item.append(element('span', point));
-    flow.append(item);
-    return item;
-  });
-  const status = element('p', null, 'stage');
-  status.setAttribute('aria-live', 'polite');
-  let step = -1;
-  article.append(flow, button('逐步顯示', () => {
-    step = (step + 1) % items.length;
-    items.forEach((item, index) => item.classList.toggle('active', index === step));
-    status.textContent = (step + 1) + '／' + items.length + '　' + items[step].textContent;
-  }), status);
+const line = (x1,y1,x2,y2,color='#8199ad',dash='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
+const text = (x,y,label,small=false) => `<text x="${x}" y="${y}" text-anchor="middle" ${small?'class="small"':''}>${escapeHtml(label)}</text>`;
+const box = (x,y,w,h,label,color='#e8f1f8') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${color}" stroke="#a8bdce"/>${text(x+w/2,y+h/2+6,label)}`;
+const point = (x,y,color='#286ca4',radius=6) => `<circle cx="${x}" cy="${y}" r="${radius}" fill="${color}"/>`;
+function svgFigure(figure, label, markup, height=290) {
+  const host = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  host.setAttribute('viewBox', `0 0 660 ${height}`);
+  host.setAttribute('role','img');
+  host.setAttribute('aria-label', label);
+  host.innerHTML = markup;
+  figure.append(host);
+  return host;
 }
-
-function lossDemo(article) {
-  const demo = element('div', null, 'demo');
-  const chart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  chart.setAttribute('viewBox', '0 0 430 185');
-  chart.setAttribute('role', 'img');
-  chart.setAttribute('aria-label', '訓練損失和驗證損失教學曲線');
-  const curves = {
-    '典型過擬合': ['28,34 100,83 175,120 250,140 320,148 406,154','28,29 100,78 175,105 250,94 320,69 406,37'],
-    '可能欠擬合': ['28,34 100,46 175,55 250,57 320,58 406,60','28,27 100,36 175,44 250,46 320,46 406,48'],
-    '兩者改善': ['28,34 100,83 175,119 250,133 320,140 406,147','28,27 100,65 175,103 250,113 320,121 406,127']
+function flow(figure, title, labels, caption) {
+  const rows = Math.ceil(labels.length/2);
+  let content = '';
+  labels.forEach((label,index) => {
+    const col = index%2;
+    const row = Math.floor(index/2);
+    const x = 28+col*315, y = 25+row*86;
+    content += box(x,y,285,58,label);
+    if (col===0 && index+1<labels.length) content+=text(328,y+36,'→');
+    if (col===1 && index+1<labels.length) content+=text(328,y+77,'↙');
+  });
+  svgFigure(figure,title,content,rows*86+20);
+  if(caption) figure.append(el('figcaption',caption));
+}
+function matrix(figure) {
+  const controls=el('div',null,'controls');
+  const cells={};
+  for (const [key,value] of Object.entries({TP:8,FP:2,FN:12,TN:78})) {
+    const label=el('label',key+' ');
+    const input=el('input');
+    input.type='number';input.min='0';input.max='100000';input.step='1';input.value=value;
+    input.setAttribute('aria-label',key+' 樣本數');
+    cells[key]=input; label.append(input);controls.append(label);
+  }
+  const table=el('table');
+  table.setAttribute('aria-label','實際類別與預測類別的混淆矩陣');
+  const results=el('div',null,'metric-results');
+  results.setAttribute('aria-live','polite');
+  function update(){
+    const values=Object.fromEntries(Object.entries(cells).map(([key,input])=>[key,Math.max(0,Math.floor(Number(input.value)||0))]));
+    const {TP,FP,FN,TN}=values;
+    table.innerHTML=`<tr><th scope="col">實際／預測</th><th scope="col">預測有問題</th><th scope="col">預測正常</th></tr><tr><th scope="row">實際有問題</th><td class="tp">TP = ${TP}</td><td class="fn">FN = ${FN}（漏報）</td></tr><tr><th scope="row">實際正常</th><td class="fp">FP = ${FP}（誤報）</td><td>TN = ${TN}</td></tr>`;
+    const pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'未定義（分母為 0）';
+    results.replaceChildren(...[
+      `Accuracy = (TP+TN)／全部 = ${pct(TP+TN,TP+FP+FN+TN)}`,
+      `Precision = TP／(TP+FP) = ${pct(TP,TP+FP)}`,
+      `Recall = TP／(TP+FN) = ${pct(TP,TP+FN)}`,
+      `F1 = 2TP／(2TP+FP+FN) = ${pct(2*TP,2*TP+FP+FN)}`
+    ].map(value=>el('p',value)));
+  }
+  controls.append(makeButton('正例 1%，全部判負',()=>{Object.entries({TP:0,FP:0,FN:1,TN:99}).forEach(([key,value])=>cells[key].value=value);update();}));
+  controls.append(makeButton('還原例子',()=>{Object.entries({TP:8,FP:2,FN:12,TN:78}).forEach(([key,value])=>cells[key].value=value);update();}));
+  Object.values(cells).forEach(input=>input.addEventListener('input',update));
+  figure.append(controls,table,results,el('figcaption','教學情境。正例固定為「實際存在問題」。樣本數可調整，分母為零時保留未定義的提示。'));
+  update();
+}
+function threshold(figure) {
+  const samples=[{score:.95,positive:true},{score:.85,positive:true},{score:.75,positive:false},{score:.65,positive:true},{score:.55,positive:false},{score:.45,positive:true},{score:.35,positive:false},{score:.25,positive:false},{score:.15,positive:false},{score:.05,positive:false}];
+  const label=el('label','警報閾值 ');
+  const input=el('input');input.type='range';input.min='0';input.max='1';input.step='.1';input.value='.5';input.setAttribute('aria-label','警報閾值');
+  const output=el('output'); const controls=el('div',null,'controls');label.append(input);controls.append(label,output);figure.append(controls);
+  const chart=svgFigure(figure,'不同閾值下的樣本分類及 ROC 點','',320);
+  const result=el('p');result.setAttribute('aria-live','polite');figure.append(result);
+  function counts(t){return samples.reduce((c,s)=>{c[s.positive?(s.score>=t?'tp':'fn'):(s.score>=t?'fp':'tn')]++;return c;},{tp:0,fp:0,fn:0,tn:0});}
+  function update(){
+    const t=Number(input.value),c=counts(t); output.textContent=t.toFixed(1);
+    let content=text(330,22,'藍點＝實際正例　橙點＝實際負例');
+    samples.forEach((s,i)=>{const x=42+i*64;content+=point(x,67,s.positive?'#2568a3':'#bd7025',9)+text(x,97,s.score.toFixed(2),true)+text(x,122,s.score>=t?'警報':'不報',true);});
+    const fpr=c.fp/6,tpr=c.tp/4;
+    const roc=[1.01,...samples.map(s=>s.score),0].map(level=>{const n=counts(level);return `${160+n.fp/6*300},${285-n.tp/4*130}`;}).join(' ');
+    content+=line(160,285,460,285)+line(160,285,160,150)+line(160,285,460,155,'#bccbd7','5 5');
+    content+=`<polyline points="${roc}" fill="none" stroke="#286ca4" stroke-width="3"/>`+point(160+fpr*300,285-tpr*130,'#bd7025',8);
+    content+=text(315,315,'假陽性率 FPR')+text(83,215,'TPR')+text(145,297,'0',true)+text(472,297,'1',true)+text(145,158,'1',true);
+    chart.innerHTML=content;
+    result.textContent=`TP=${c.tp}，FP=${c.fp}，FN=${c.fn}，TN=${c.tn}。TPR=${(tpr*100).toFixed(1)}%，FPR=${(fpr*100).toFixed(1)}%。`;
+  }
+  input.addEventListener('input',update);update();
+  figure.append(el('figcaption','固定教學分數。分數 ≥ 閾值時發出警報，橙色 ROC 點對應目前門檻。實際選擇還需考慮錯誤成本。'));
+}
+function fitDemo(figure){
+  const controls=el('div',null,'controls');figure.append(controls);
+  const chart=svgFigure(figure,'訓練與驗證損失曲線','',310);
+  const caption=el('figcaption');figure.append(caption);
+  const curves={
+    '過擬合線索':[[.90,.60,.38,.22,.14,.09],[.94,.65,.45,.48,.64,.84]],
+    '欠擬合線索':[[.90,.84,.80,.78,.77,.76],[.96,.90,.87,.86,.85,.85]],
+    '兩者改善':[[.90,.60,.39,.28,.22,.18],[.95,.70,.49,.38,.33,.30]]
   };
-  function plot(name) {
-    chart.replaceChildren();
-    ['28,18 28,164 412,164', ...curves[name]].forEach((points, index) => {
-      const line = document.createElementNS(chart.namespaceURI, 'polyline');
-      line.setAttribute('points', points);
-      line.setAttribute('stroke', ['#7893b6','#80dbfc','#ffbc84'][index]);
-      line.setAttribute('stroke-width', index ? '4' : '2');
-      line.setAttribute('fill','none');
-      chart.append(line);
-    });
-    chart.setAttribute('aria-label', name + '：損失對訓練輪次的示意曲線');
+  function plot(name){
+    let content=line(70,255,625,255)+line(70,255,70,35)+text(340,300,'訓練輪次（示意）')+text(33,28,'損失');
+    curves[name].forEach((values,index)=>{const points=values.map((v,i)=>`${75+i*103},${255-v*210}`).join(' ');content+=`<polyline points="${points}" fill="none" stroke="${index?'#bd7025':'#286ca4'}" stroke-width="4"/>`;});
+    content+=text(470,28,'藍＝訓練　橙＝驗證',true);chart.innerHTML=content;
+    caption.textContent=name+'。數值為教學示意，判斷時仍要檢查資料、特徵、訓練設定與獨立評估。';
+    [...controls.children].forEach(button=>button.setAttribute('aria-pressed',button.textContent===name));
   }
-  const actions = element('div', null, 'actions');
-  Object.keys(curves).forEach(name => actions.append(button(name, () => plot(name))));
-  plot('典型過擬合');
-  demo.append(element('h3','比較損失曲線'), actions, chart, element('p','橫軸是訓練輪次，縱軸是損失。藍線為訓練，橙線為驗證。數值為教學示意。'));
-  article.append(demo);
+  Object.keys(curves).forEach(name=>controls.append(makeButton(name,()=>plot(name))));plot('過擬合線索');
 }
-
-function matrixDemo(article) {
-  const demo = element('div', null, 'demo');
-  const scenario = element('p');
-  scenario.setAttribute('aria-live', 'polite');
-  const table = element('table');
-  function update(allNegative) {
-    const [tp, fp, fn, tn] = allNegative ? [0,0,1,99] : [8,2,12,78];
-    const rows = [['', '預測正例', '預測負例'], ['實際正例', 'TP = '+tp, 'FN = '+fn], ['實際負例', 'FP = '+fp, 'TN = '+tn]];
-    table.replaceChildren();
-    rows.forEach((row, i) => {
-      const tr = element('tr');
-      row.forEach((value, j) => {
-        const cell = element(i === 0 || j === 0 ? 'th' : 'td', value);
-        if (cell.tagName === 'TH') cell.scope = i === 0 ? 'col' : 'row';
-        tr.append(cell);
-      });
-      table.append(tr);
-    });
-    const precision = tp + fp ? (100*tp/(tp+fp)).toFixed(0)+'%' : '未定義（沒有預測正例）';
-    scenario.textContent = '準確率 '+(tp+tn)+'%　精確率 '+precision+'　召回率 '+(100*tp/(tp+fn))+'%';
+function rateDemo(figure){
+  const controls=el('div',null,'controls');figure.append(controls);
+  const chart=svgFigure(figure,'學習率對平方損失更新的影響','',300);
+  const result=el('p');result.setAttribute('aria-live','polite');figure.append(result);
+  function plot(rate){
+    let weight=2;const weights=[weight];for(let i=0;i<6;i++){weight-=rate*2*weight;weights.push(weight);}
+    let content=line(40,250,620,250)+line(330,30,330,260)+text(330,291,'參數 w')+text(65,28,'L(w)=w²');
+    const coords=[];for(let w=-2.2;w<=2.21;w+=.05)coords.push(`${330+w*118},${250-w*w*40}`);
+    content+=`<polyline points="${coords.join(' ')}" fill="none" stroke="#bdcbd6" stroke-width="3"/>`;
+    const bounded=weights.map(w=>Math.max(-2.2,Math.min(2.2,w)));
+    content+=`<polyline points="${bounded.map(w=>`${330+w*118},${250-w*w*40}`).join(' ')}" fill="none" stroke="#286ca4" stroke-width="2"/>`;
+    bounded.forEach((w,i)=>content+=point(330+w*118,250-w*w*40,i===6?'#bd7025':'#286ca4',5));
+    chart.innerHTML=content;result.textContent=`η=${rate}，連續更新的 w：${weights.map(w=>w.toFixed(3)).join(' → ')}`;
+    [...controls.children].forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.rate)===rate));
   }
-  const actions = element('div', null, 'actions');
-  actions.append(button('100 宗：20 個實際正例', () => update(false)), button('100 宗：1 個正例，全部判負', () => update(true)));
-  update(false);
-  demo.append(element('h3','切換混淆矩陣情境'), actions, table, scenario);
-  article.append(demo);
+  for(const [label,rate] of [['小步 0.05',.05],['較合適 0.25',.25],['震盪 1.0',1]]){const button=makeButton(label,()=>plot(rate));button.dataset.rate=rate;controls.append(button);}
+  plot(.25);figure.append(el('figcaption','簡化平方損失上的梯度下降。此例 η=1 時在兩側往返，實際可用學習率取決於損失與優化器。'));
+}
+function makeDiagram(kind){
+  const figure=el('figure',null,'diagram');
+  if(kind==='matrix'){matrix(figure);return figure;}
+  if(kind==='threshold'){threshold(figure);return figure;}
+  if(kind==='fit'){fitDemo(figure);return figure;}
+  if(kind==='rate'){rateDemo(figure);return figure;}
+  let markup='',height=290,caption='教學示意。';
+  if(kind==='hierarchy'){
+    ['AI','機器學習 ML','深度學習 DL','大型語言模型 LLM'].forEach((label,i)=>{markup+=`<rect x="${25+i*47}" y="${15+i*58}" width="${610-i*94}" height="${260-i*58}" rx="12" fill="${i%2?'#fff':'#e8f1f8'}" stroke="#6085a7"/>`+text(330,46+i*58,label);});
+    caption='本教材採用的概念包含關係，現代 LLM 通常使用深度學習。';
+  }else if(kind==='svm'){
+    markup=`<rect x="260" y="30" width="140" height="205" fill="#eaf2f8"/>`+line(330,30,330,235,'#18334c')+line(260,30,260,235,'#8199ad','6 5')+line(400,30,400,235,'#8199ad','6 5');
+    [[130,65],[180,120],[220,200],[260,150]].forEach(([x,y])=>markup+=point(x,y));
+    [[400,95],[445,180],[500,135],[545,65]].forEach(([x,y])=>markup+=point(x,y,'#bd7025'));
+    markup+=`<circle cx="260" cy="150" r="13" fill="none" stroke="#286ca4" stroke-width="2"/><circle cx="400" cy="95" r="13" fill="none" stroke="#bd7025" stroke-width="2"/>`+line(260,250,400,250)+text(330,279,'間隔')+text(330,20,'分界線')+text(130,245,'藍類')+text(530,245,'橙類');
+    caption='可線性分開的簡化資料。圈起的樣本位於間隔邊界，虛線是間隔邊界。';
+  }else if(kind==='tree'){
+    markup=box(230,15,200,52,'有可疑連結？')+line(280,67,165,120)+line(380,67,495,120)+text(200,93,'有',true)+text(457,93,'沒有',true)+box(65,120,200,52,'其他特徵高風險？')+box(405,120,180,52,'預測：正常')+line(115,172,100,215)+line(215,172,275,215)+text(87,197,'是',true)+text(252,197,'否',true)+box(18,215,165,50,'預測：垃圾')+box(210,215,165,50,'預測：正常');
+    caption='分類樹教學示意。實際條件與門檻由訓練資料學得，這裡的條件供理解分支使用。';
+  }else if(kind==='regression'){
+    markup=line(65,240,615,240)+line(65,240,65,25)+text(345,282,'房屋面積（示意）')+text(78,20,'價格')+line(90,221,580,45,'#286ca4');
+    [[110,204],[180,202],[255,142],[330,150],[410,85],[490,98],[560,41]].forEach(([x,y])=>{const predicted=221-(x-90)*176/490;markup+=line(x,y,x,predicted,'#bd7025','3 3')+point(x,y,'#bd7025');});
+    caption='線為預測，點為樣本，虛線表示單一特徵例子中的預測差距。';
+  }else if(kind==='pca'){
+    markup=line(80,245,590,45,'#286ca4')+text(510,24,'主要變異方向',true);
+    [[130,205],[185,225],[250,145],[310,175],[380,100],[450,125],[520,52]].forEach(([x,y])=>{const ax=80,ay=245,dx=510,dy=-200;const t=((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),px=ax+t*dx,py=ay+t*dy;markup+=line(x,y,px,py,'#b3c4d1','4 4')+point(x,y,'#bd7025')+point(px,py,'#286ca4',4);});
+    caption='橙點投影成主方向上的藍點。垂直於保留方向的差異被捨去。';
+  }else if(kind==='clusters'||kind==='kmeans'){
+    [[130,80],[170,120],[110,160],[205,170],[240,95]].forEach(([x,y])=>markup+=point(x,y));
+    [[420,90],[470,140],[520,80],[490,195],[390,180]].forEach(([x,y])=>markup+=point(x,y,'#bd7025'));
+    markup+=`<circle cx="171" cy="125" r="75" fill="none" stroke="#286ca4" stroke-dasharray="5 5"/><circle cx="458" cy="137" r="83" fill="none" stroke="#bd7025" stroke-dasharray="5 5"/>`+text(171,132,'×')+text(458,144,'×')+text(171,258,'群組 A')+text(458,258,'群組 B');
+    caption='兩個特徵方向上的分群示意。× 代表中心，群組的實際意義需要人結合背景解讀。';
+  }else if(kind==='cnn'){
+    for(let y=0;y<5;y++)for(let x=0;x<5;x++)markup+=`<rect x="${50+x*32}" y="${40+y*32}" width="30" height="30" fill="${x===2||y===2?'#286ca4':'#e5eef5'}"/>`;
+    markup+=`<rect x="81" y="71" width="98" height="98" fill="none" stroke="#bd7025" stroke-width="4"/>`+text(270,125,'→')+box(315,75,125,75,'局部特徵')+text(470,125,'→')+box(500,75,135,75,'組合特徵')+text(130,245,'輸入與局部觀察窗',true);
+    caption='視窗內執行局部運算，同一濾波器可在不同位置使用。';
+  }else if(kind==='rnn'){
+    [0,1,2,3].forEach((i)=>{const x=30+i*160;markup+=box(x,80,125,65,'狀態 h'+(i+1))+box(x,195,125,45,['今天','下雨','所以','帶傘'][i])+line(x+62,195,x+62,145);if(i<3)markup+=text(x+142,120,'→');});
+    caption='各步使用當前輸入與前一步狀態，圖中的詞語供理解序列處理使用。';
+  }else if(kind==='attention'){
+    [70,230,390,550].forEach((x,i)=>{markup+=box(x-55,185,110,55,['小明','拿起','他的','書'][i]);markup+=line(390,80,x,185,i===0?'#286ca4':'#b4c6d3');});
+    markup+=box(280,30,220,50,'當前位置的資訊組合');
+    caption='連線代表不同位置可提供線索。線條僅示意資訊關聯，沒有呈現實際注意力權重。';
+  }else if(kind==='network'||kind==='layers'||kind==='biology'){
+    const groups=[[100,[65,145,225]],[320,[35,105,175,245]],[550,[105,195]]];
+    groups.slice(0,-1).forEach(([x,ys],i)=>ys.forEach(y=>groups[i+1][1].forEach(ny=>markup+=line(x,y,groups[i+1][0],ny,'#bccdda'))));
+    groups.forEach(([x,ys])=>ys.forEach(y=>markup+=point(x,y,'#286ca4',17)));
+    markup+=text(100,285,'輸入')+text(320,285,'隱藏處理')+text(550,285,'輸出');height=315;caption='簡化計算結構。圓點表示計算單元，連線表示帶參數的資訊組合。';
+  }else if(kind==='activation'){
+    markup=line(65,220,610,220)+line(330,30,330,250)+line(75,220,330,220,'#286ca4')+line(330,220,575,35,'#286ca4')+text(570,270,'輸入 x')+text(145,35,'ReLU(x)=max(0,x)')+text(255,245,'負值輸出 0',true)+text(490,140,'正值原值通過',true);
+  }else if(kind==='loss'){
+    markup=box(35,45,170,65,'預測 100')+box(455,45,170,65,'實際 120')+line(120,110,270,160)+line(540,110,390,160)+box(220,155,220,65,'(100 − 120)²')+text(330,265,'單筆平方誤差 = 400');caption='平方誤差的教學例子。損失種類與單位要配合任務解讀。';
+  }else if(kind==='learning'){
+    markup=line(65,240,610,240)+line(65,240,65,35)+text(350,285,'訓練資料量')+text(83,23,'驗證誤差')+`<polyline points="80,60 180,115 280,155 390,180 500,193 600,200" fill="none" stroke="#286ca4" stroke-width="4"/><polyline points="80,55 180,70 280,78 390,82 500,84 600,85" fill="none" stroke="#bd7025" stroke-width="4"/>`+text(425,165,'增加資料後改善',true)+text(425,65,'增加後仍高',true);caption='資料量學習曲線示意。兩種走勢提示不同排查方向，需要其他證據確認成因。';
+  }else if(kind==='outputs'){
+    markup=box(30,35,175,60,'回歸')+box(242,35,175,60,'二元分類')+box(454,35,175,60,'互斥多類別')+text(118,150,'連續數值')+text(330,150,'分數或機率')+text(542,150,'常用 Softmax')+text(118,218,'例如 120 份')+text(330,218,'例如 P(正例)')+text(542,218,'66.5／24.5／9.0%');caption='輸出方式與任務配合。Softmax 數值由教學分數 2、1、0 計算並四捨五入。';
+  }else if(kind==='fairness'){
+    markup=box(50,35,240,65,'群組 A')+box(370,35,240,65,'群組 B')+text(170,142,'樣本量與正例數')+text(490,142,'樣本量與正例數')+text(170,185,'FP、FN 及錯誤率')+text(490,185,'FP、FN 及錯誤率')+text(330,255,'分組比較 → 調查差異 → 評估改善');caption='比較錯誤率時要用相應分母，單看錯誤人數不足以判斷。';
+  }else{
+    const flows={
+      selection:['界定任務','檢查資料量','考慮解釋需求','比較成本與表現'],
+      supervised:['輸入＋目標答案','訓練調整參數','未見過的新輸入','預測類別或數值'],
+      rl:['觀察環境','選擇行動','取得回饋與新狀態','更新策略並繼續互動'],
+      reward:['界定真正目標','設計獎勵','加入安全約束','在模擬環境測試'],
+      mixed:['非監督式探索結構','監督式建立預測','模擬環境互動','強化學習優化決策'],
+      lifecycle:['定義可量度任務','取得與清理資料','切分訓練／驗證／測試','選模型、訓練與調參','獨立測試作最終評估','部署、監測與適時重訓'],
+      data:['取得資料的適當基礎','檢查缺漏、重複、格式','檢查極端值與代表性','按用途確認品質'],
+      sets:['訓練集：學參數','驗證集：比較與調參','完成選型','測試集：最終評估'],
+      leak:['預測時拿不到的線索','直接或間接進入訓練','評估分數偏高','重新設計切分與特徵'],
+      hyper:['設定超參數','訓練學得參數','比較驗證表現','保留獨立最終測試'],
+      deploy:['部署使用','監測資料與錯誤','調查變化來源','評估更新及重新部署'],
+      remedies:['代表性資料與合理增強','簡化模型','正則化與 Dropout','驗證與早停'],
+      early:['追蹤驗證指標','保留最佳版本','容許耐心週期內波動','按設定停止與恢復最佳版本'],
+      representation:['輸入的數值表示','學習局部特徵','組合成較高階表示','用於目標任務'],
+      interpret:['設計時考慮解釋','分析模型依據','記錄決策與版本','專業判斷與人手覆核'],
+      adversarial:['檢查輸入分佈','測試遮擋與干擾','驗證及監測表現','按用途拒絕或人手覆核']
+    };
+    flow(figure,'概念過程圖',flows[kind]||['觀察資料','理解概念','比較結果','回到教材核對'],'教學示意，各步是否適用須配合任務判斷。');return figure;
+  }
+  svgFigure(figure,'教學圖解',markup,height);figure.append(el('figcaption',caption));return figure;
 }
 
-function showNote(container, note) {
-  const article = element('article');
-  const explanation = element('p');
-  explanation.append(element('strong','費曼式解說　'),document.createTextNode(note[2]));
-  article.append(explanation);
-  const relationships = ['概念從屬','CNN、RNN、Transformer','決策樹、支持向量機與線性回歸','學習率','準確率、精確率、召回率與 F1','輸出方式與 Softmax'];
-  if (note[0] === '概念從屬') {
-    const labels = note[3].split('|');
-    const nested = labels.reduceRight((child, label) => {
-      const box = element('div',label,'nested');
-      if (child) box.append(child);
-      return box;
-    },null);
-    article.append(nested);
-  } else diagram(article,note[3], relationships.includes(note[0]) ? '·' : '→');
-  if (note[0] === '欠擬合與過擬合') lossDemo(article);
-  if (note[0] === '混淆矩陣' || note[0] === '準確率、精確率、召回率與 F1') matrixDemo(article);
-
-  container.append(article);
+function matchingLessons(sectionId,block){
+  const sectionLessons=LESSONS.filter(lesson=>lesson.section===sectionId);
+  const matches=sectionLessons.filter(lesson=>new RegExp(lesson.match).test(block.text));
+  if(matches.length)return matches;
+  const fallback={'2.1':'selection','2.2':'supervised','2.3':'lifecycle','2.4':'fit','2.5':'cost','2.6':'representation'};
+  return sectionLessons.filter(lesson=>lesson.id===fallback[sectionId]);
 }
-
-const labels = ['AI、ML、DL 與 LLM','三種學習範式','模型開發與部署','損失、學習率與擬合','分類指標與實際風險','神經網絡與表示學習'];
-const groups = [
-  [['概念關係',0,1],['模型架構與選擇',2,3]],
-  [['有目標答案',0,1],['從資料找結構',2,3],['由互動學策略',4,5]],
-  [['定義與準備',0,1],['獨立評估',2,3],['上線後管理',4]],
-  [['怎樣訓練',0,1],['診斷與改善',2,3,4]],
-  [['指標與計算',0,1],['風險與公平',2,3,4]],
-  [['結構與輸出',0,1,2],['表示與部署',3,4]]
-];
-
-function render(focusDetail = false) {
-  const match = /^#(map-)?2\.([1-6])(?:-(\d+))?$/.exec(location.hash);
-  const sectionIndex = match ? Number(match[2])-1 : -1;
-  const selected = match?.[1] ? -1 : sectionIndex;
-  const leaf = match?.[3] === undefined ? -1 : Number(match[3]);
-  const nav = document.querySelector('#sectionNav');
-  nav.replaceChildren(button('模組全圖', () => { location.hash='map'; }, selected < 0));
-  labels.forEach((label,i) => nav.append(button('2.'+(i+1)+' '+label, () => {location.hash='2.'+(i+1);}, i===selected)));
-  const canvas = element('div', null, 'canvas');
-  const map = element('div', null, 'mindmap');
-  map.style.zoom = zoom;
-  if (selected >= 0) map.classList.add('single');
-  if (overview) map.classList.add('overview');
-  const left = element('div',null,'wing left');
-  const right = element('div',null,'wing right');
-  const root = button('模組二\n甚麼是機器學習？', () => {location.hash='map';});
-  root.className = 'root';
-  sections.forEach((section,i) => {
-    if (selected >=0 && i!==selected) return;
-    const branch = element('div',null,'branch');
-    branch.style.setProperty('--branch',['#215e9c','#6c5392','#087f78','#a35323','#297147','#6b517d'][i]);
-    const id = '2.'+(i+1);
-    const title = button(id+' '+section[0], () => {location.hash=id;});
-    title.className='branch-title';
-    const nodes = element('div',null,'groups');
-    groups[i].forEach(([label,...indices]) => {
-      const group = element('div',null,'group');
-      const leaves = element('ul');
-      indices.forEach(j => {
-        const n=section[3][j];
-        if (n[4] && !senior.checked) return;
-        const li=element('li');
-        const expanded = i === sectionIndex && j === leaf;
-        const rowHash = (selected < 0 ? 'map-' : '') + id + '-' + j;
-        const control = button('', () => {
-          location.hash = expanded ? (selected < 0 ? 'map' : id) : rowHash;
-        });
-        control.className = 'term-row';
-        control.id = 'term-' + id + '-' + j;
-        control.setAttribute('aria-expanded', expanded);
-        control.append(element('strong', n[0], 'term'));
-        if (!overview) control.append(element('span', '：' + n[1], 'brief'));
-        if (n[4]) control.append(element('small','高中補充'));
-        li.append(control);
-        if (expanded) {
-          const detail = element('div', null, 'inline-explanation');
-          showNote(detail, n);
-          li.append(detail);
-        }
-        leaves.append(li);
-      });
-      if (leaves.childElementCount) {
-        group.append(element('h3',label),leaves);
-        nodes.append(group);
-      }
-    });
-    branch.append(title,nodes);
-    (selected<0 && i<3 ? left : right).append(branch);
+function appendTeaching(host,sectionId,block,open=false){
+  const details=el('details',null,'explain');details.open=open;
+  details.append(el('summary','費曼講解與圖解'));
+  const mount=()=>{
+    if(details.dataset.loaded)return;
+    details.dataset.loaded='true';
+    for(const lesson of matchingLessons(sectionId,block)){
+      const article=el('article',null,'lesson');
+      article.append(el('h4',lesson.title));
+      lesson.explain.forEach(paragraph=>article.append(el('p',paragraph)));
+      const example=el('p',null,'example');example.append(el('strong','教學例子'),document.createTextNode(lesson.example));
+      article.append(example,makeDiagram(lesson.diagram));details.append(article);
+    }
+  };
+  details.addEventListener('toggle',()=>{if(details.open)mount();});
+  details.loadTeaching=mount;
+  if(open)mount();
+  host.append(details);
+}
+function renderChapter(grade,index,open=false){
+  const section=BOOKS[grade].sections[index];
+  const article=el('article',null,'chapter');
+  const gradeLabel=grade==='junior'?'初中組 S1–S3':'高中組 S4–S6';
+  article.append(el('h2',section.id+' '+section.title));
+  const pages=[...new Set(section.blocks.flatMap(block=>block.pages))].sort((a,b)=>a-b);
+  article.append(el('div',gradeLabel+' · 教材原文 · p.'+pages[0]+'–'+pages.at(-1),'source-meta'));
+  let previousGroup=-1;
+  section.blocks.forEach((block,blockIndex)=>{
+    if(block.group!==previousGroup&&block.heading!=='正文'&&block.heading!=='本節要點')article.append(el('h3',block.heading));
+    previousGroup=block.group;
+    const note=el('div',null,'original-block');
+    note.id=`${grade}-${section.id}-${blockIndex}`;
+    note.append(el('p',block.text,'source-text'));
+    note.append(el('small',(grade==='junior'?'初中':'高中')+' p.'+block.pages.join('、'),'reference'));
+    if(block.heading!=='中英詞彙表')appendTeaching(note,section.id,block,open);
+    article.append(note);
   });
-  map.append(left,root,right);
-  canvas.append(map);
-  view.replaceChildren(canvas);
-  if (focusDetail && leaf >= 0) {
-    document.getElementById('term-2.' + (sectionIndex + 1) + '-' + leaf)?.focus();
+  return article;
+}
+function selectedIndex(){
+  const match=/^#(?:map-)?2\.([1-6])(?:-\d+)?$/.exec(location.hash);
+  return match?Number(match[1])-1:-1;
+}
+function renderMap(grade){
+  const map=el('div',null,'map');
+  const left=el('div',null,'wing'),right=el('div',null,'wing');
+  const root=el('div',null,'map-root');root.append(el('small','模組二'),el('span','甚麼是'),el('span','機器學習？'));
+  BOOKS[grade].sections.forEach((section,index)=>{
+    const branch=el('div',null,'branch');branch.style.setProperty('--branch',colors[index]);
+    branch.append(makeButton(section.id+' '+section.title,()=>location.hash=section.id));
+    const topics=el('div',null,'topics');
+    ['本節要點','正文','拆解一個例子','常見誤解','深入一點'].forEach(title=>topics.append(el('span',title)));
+    branch.append(topics);(index<3?left:right).append(branch);
+  });map.append(left,root,right);return map;
+}
+function render(){
+  const selected=selectedIndex(),grade=gradeControl.value;
+  const nav=document.querySelector('#sectionNav');nav.replaceChildren();
+  ['模組全圖',...shortTitles.map((title,index)=>`2.${index+1} ${title}`)].forEach((title,index)=>{
+    const button=makeButton(title,()=>{location.hash=index===0?'map':'2.'+index;});
+    button.setAttribute('aria-pressed',selected===index-1);nav.append(button);
+  });
+  view.replaceChildren();view.className='';
+  if(selected<0){
+    const level=grade==='senior'?'senior':'junior';
+    const intro=el('div',null,'book-intro');intro.append(el('p',BOOKS[level].intro),el('small',(level==='junior'?'初中':'高中')+' p.'+BOOKS[level].introPage));
+    view.append(intro,renderMap(level));
   }
+  else if(grade==='compare'){
+    view.className='compare';
+    ['junior','senior'].forEach(level=>{const column=el('div',null,'reading');column.append(renderChapter(level,selected));view.append(column);});
+  }else{const reading=el('div',null,'reading');reading.append(renderChapter(grade,selected));view.append(reading);}
+  document.querySelector('#expand').textContent='展開全部講解';
+  document.querySelector('#expand').disabled=selected<0;
+  document.querySelector('#status').textContent=selected<0?'選擇章節閱讀原文及展開講解。':(grade==='compare'?'左右保留各自教材原文，可逐段對照。':'目前顯示'+(grade==='junior'?'初中組':'高中組')+'教材原文。');
 }
-
-function setOverview(value) {
-  overview=value;
-  document.querySelector('#overview').setAttribute('aria-pressed',value);
-  document.querySelector('#detailed').setAttribute('aria-pressed',!value);
-  render();
-}
-document.querySelector('#detailed').onclick=()=>setOverview(false);
-document.querySelector('#overview').onclick=()=>setOverview(true);
-document.querySelector('#clean').onclick=event=>{
-  const clean=document.body.classList.toggle('clean');
-  event.currentTarget.textContent=clean?'退出截圖模式':'進入截圖模式';
-  event.currentTarget.setAttribute('aria-pressed',clean);
-};
-function setZoom(value) {
-  zoom=Math.min(1.5,Math.max(.65,value));
-  document.querySelector('#resetZoom').textContent=Math.round(zoom*100)+'%';
-  render();
-}
-document.querySelector('#minus').onclick=()=>setZoom(zoom-.1);
-document.querySelector('#plus').onclick=()=>setZoom(zoom+.1);
-document.querySelector('#resetZoom').onclick=()=>setZoom(1);
-document.querySelector('#print').onclick=()=>window.print();
-senior.addEventListener('change',()=>render());
-window.addEventListener('hashchange',()=>render(true));
-const fullscreen=document.querySelector('#fullscreen');
-async function toggleFullscreen() {
-  if (document.body.classList.contains('presentation')) {
-    document.body.classList.remove('presentation');
-    fullscreen.textContent='全屏 F';
-    return;
-  }
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  } catch {
-    document.body.classList.add('presentation');
-    fullscreen.textContent='退出投影模式';
-  }
-}
-fullscreen.onclick=toggleFullscreen;
-document.addEventListener('fullscreenchange',()=>{fullscreen.textContent=document.fullscreenElement?'退出全屏':'全屏 F';});
-document.addEventListener('keydown',event=>{
-  if (event.key.toLowerCase()==='f' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.repeat) toggleFullscreen();
+gradeControl.addEventListener('change',render);
+window.addEventListener('hashchange',render);
+document.querySelector('#expand').addEventListener('click',event=>{
+  const details=[...view.querySelectorAll('.explain')];
+  const shouldOpen=details.some(detail=>!detail.open);
+  details.forEach(detail=>{if(shouldOpen)detail.loadTeaching();detail.open=shouldOpen;});
+  event.currentTarget.textContent=shouldOpen?'收起全部講解':'展開全部講解';
 });
+document.querySelector('#clean').addEventListener('click',event=>{
+  const clean=document.body.classList.toggle('clean');
+  event.currentTarget.setAttribute('aria-pressed',clean);
+  event.currentTarget.textContent=clean?'退出截圖模式':'截圖模式';
+});
+document.querySelector('#clean-exit').addEventListener('click',()=>{
+  document.body.classList.remove('clean');
+  document.querySelector('#clean').setAttribute('aria-pressed','false');
+  document.querySelector('#clean').textContent='截圖模式';
+});
+let fontScale=1;
+function changeFont(scale){
+  fontScale=Math.min(1.5,Math.max(.75,scale));
+  document.documentElement.style.setProperty('--note-size',fontScale+'rem');
+  document.documentElement.style.setProperty('--lesson-size',(16*fontScale)+'px');
+  document.querySelector('#font-reset').textContent=Math.round(fontScale*100)+'%';
+}
+document.querySelector('#smaller').addEventListener('click',()=>changeFont(fontScale-.1));
+document.querySelector('#larger').addEventListener('click',()=>changeFont(fontScale+.1));
+document.querySelector('#font-reset').addEventListener('click',()=>changeFont(1));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')document.body.classList.remove('clean','presentation');
+  const target=event.target;
+  if(event.key.toLowerCase()==='f'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.repeat&&!target.closest('input,select,textarea,[contenteditable]'))toggleFullscreen();
+});
+async function toggleFullscreen(){
+  if(document.body.classList.contains('presentation')){document.body.classList.remove('presentation');document.querySelector('#fullscreen').textContent='全屏 F';return;}
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
+  catch{document.body.classList.add('presentation');document.querySelector('#fullscreen').textContent='退出投影模式';}
+}
+document.querySelector('#fullscreen').addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏 F');
+function preparePrint(mode){
+  const printHost=document.querySelector('#print-content');printHost.replaceChildren();
+  const index=selectedIndex();const indices=index<0?[0,1,2,3,4,5]:[index];
+  const grades=gradeControl.value==='compare'?['junior','senior']:[gradeControl.value];
+  document.body.dataset.print=mode;
+  indices.forEach(sectionIndex=>grades.forEach(grade=>printHost.append(renderChapter(grade,sectionIndex,mode==='lessons'))));
+}
+document.querySelector('#print-source').addEventListener('click',()=>{preparePrint('source');window.print();});
+document.querySelector('#print-lessons').addEventListener('click',()=>{preparePrint('lessons');window.print();});
+window.addEventListener('beforeprint',()=>{if(!document.querySelector('#print-content').children.length)preparePrint('source');});
+window.addEventListener('afterprint',()=>{document.querySelector('#print-content').replaceChildren();delete document.body.dataset.print;});
 render();
+
 </script>
 </html>
