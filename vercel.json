@@ -1,6 +1,7 @@
 {
   "framework": null,
   "outputDirectory": "public",
-  "buildCommand": "mkdir -p public && gzip -dc index.html.gz > public/index.html",
+  "buildCommand": "mkdir -p public && gzip -dc index.html.gz > public/index.html && node module2-build.cjs",
   "installCommand": null
 }
+

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模組二｜甚麼是機器學習？ · V5</title>
+<style>
+:root{color-scheme:dark;--canvas:#0b1426;--panel:#14233b;--text:#f1f6ff;--muted:#b7c9e0;--accent:#80dbfc;--border:#476487;font:17px/1.65 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#193255,var(--canvas) 48rem);color:var(--text)}
+header{position:sticky;top:0;z-index:1;background:#0a1425f5;display:flex;gap:1rem;padding:.65rem max(1rem,calc((100% - 1150px)/2));align-items:center;border-bottom:1px solid var(--border)}
+header strong{flex:1}a{color:var(--accent)}
+main{max-width:1180px;margin:auto;padding:1rem 1rem 2rem}
+h1{font-size:clamp(2rem,5.2vw,4rem);line-height:1.15;margin:1.4rem 0;color:var(--text)}
+h2,h3,p{margin:.55rem 0}h2{line-height:1.3}h3{color:var(--accent)}
+button{background:var(--panel);border:1px solid var(--border);color:inherit;border-radius:.65rem;padding:.5rem .85rem;font:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#244469;border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1rem}nav label{padding:0 .45rem}
+footer,.source{color:var(--muted);font-size:.9rem;margin-top:1rem}
+.layout{display:grid;grid-template-columns:minmax(255px,.9fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+.tree{display:grid;gap:.65rem}.tree ul,.flow{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:1.1rem;border-left:2px solid #587aa5;padding-left:1rem}.tree li{position:relative;margin:.48rem 0}
+.tree li::before{content:"";position:absolute;left:-1rem;top:50%;width:1rem;border-top:2px solid #587aa5}
+.tree button{width:100%;text-align:left}.root{background:#19466b;padding:.55rem .9rem;border-radius:.65rem;font-weight:750}
+article,.quiz{border:1px solid var(--border);background:#14233bec;border-radius:1rem;padding:clamp(.9rem,3vw,1.55rem);margin:.7rem 0;overflow-wrap:anywhere}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0;align-items:center}
+.flow li{display:flex;align-items:center;gap:.45rem}
+.flow li+li::before{content:attr(data-symbol);color:var(--accent)}
+.flow span{padding:.25rem .55rem;border:1px solid var(--border);background:#102239;border-radius:.45rem}
+.flow .active span{border-color:var(--accent);background:#254c75}
+.actions{display:flex;gap:.45rem;flex-wrap:wrap}.stage{min-height:2em;color:var(--accent)}
+.quiz button{display:block;margin:.45rem 0;text-align:left}
+table{border-collapse:collapse;width:100%;max-width:550px}td,th{padding:.35rem;border:1px solid var(--border);text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:.8rem 0}.demo{padding:.6rem 0}.demo input{max-width:100%}
+@media(max-width:720px){.layout{grid-template-columns:1fr}header{gap:.65rem}.flow{font-size:.92rem}}
+@media print{:root{color-scheme:light;--text:#111;--canvas:white;--muted:#333;--accent:#173954;--panel:white}body,article,.quiz,.flow span{background:white}header,nav,.actions{display:none}article{break-inside:avoid}}
+</style>
+
+</head>
+<body>
+<header><a href="/">← 模組一</a><strong>R1 · 模組二</strong><button id="fullscreen">全屏</button></header>
+<main>
+<h1>甚麼是機器學習？</h1>
+<nav aria-label="學習模式">
+<button data-mode="map">互動導圖</button><button data-mode="notes">講義</button><button data-mode="memory">重點記憶</button><button data-mode="quiz">練習題目</button>
+<label><input type="checkbox" id="senior"> 顯示高中補充</label>
+<button id="print">列印／存 PDF</button>
+</nav>
+<section id="view" aria-label="學習內容"></section>
+<footer>依獅子會全港學界 AI 挑戰賽 R1 v5.1 初中 p.13–21、高中 p.14–23 整理。費曼例子、互動圖解及練習為課堂改編。</footer>
+</main>
+<script>
+const sections = [
+['AI、機器學習、深度學習與 LLM 的關係','13–14','14–15',[
+['概念從屬','AI 包含機器學習，深度學習是機器學習的一類，現代大型語言模型通常採用深度學習。AI 亦包含搜尋、路徑規劃及規則系統。','把 AI 當作整間學校，ML 是其中一科，DL 是這科的一個單元，LLM 是單元裏的一種應用模型。','AI|機器學習 ML|深度學習 DL|大型語言模型 LLM'],
+['深度與表示學習','深度通常指多個可學習的處理層。教材沒有採用全球統一的三層門檻。','辨認圖案時，前面幾步先找線條，後面再把線條組合成形狀。每一步都可以從資料學習。','像素|局部邊緣|形狀組合|辨認結果'],
+['CNN、RNN、Transformer','卷積神經網絡、循環神經網絡及 Transformer 都可用來建立深度架構。','CNN 像拿放大鏡逐塊找圖案。RNN 像逐字閱讀並帶着前文筆記。Transformer 的注意力可以讓一句話中彼此有關的詞互相提供線索。','CNN：找局部圖案|RNN：傳遞前文線索|Transformer：注意力連結'],
+['任務配適與選型','模型表現受資料品質、問題特性及訓練方法影響。選型要考慮資料量、可解釋性和推論成本。','學校要判斷還書是否逾期，日期規則已足夠。要從舊紀錄預測每日借閱量，可考慮機器學習。','界定任務|檢視資料與預算|比較可解釋性|試驗合適方案']
+],['圖書館按借書日和借閱規則計到期日，哪個方案已足夠？','明確規則','訓練 LLM','訓練 CNN','到期日可按固定公式直接計算。']],
+['監督式、非監督式及強化學習','14–15','15–16',[
+['監督式學習','訓練樣本同時有輸入與目標答案。分類預測類別，回歸預測連續數值。標註品質及代表性會影響泛化。','老師給你一疊已批改的電郵例子。你可學習辨認垃圾電郵。換成有成交價的房屋紀錄，便可學習預測樓價。','範例＋答案|訓練|輸入新範例|類別或數值'],
+['決策樹、支持向量機與線性回歸','三者是教材列出的常見監督式方法。','決策樹像逐步問是非題再走到結論。支持向量機可以在兩類樣本之間找一條令間隔盡量大的分界線。線性回歸可用一條線估計數值。','決策樹：逐步分支|SVM：找大間隔分界|線性回歸：估計數值'],
+['非監督式學習與 K-Means','利用沒有目標標籤的資料尋找群集、資料表示或異常。K-Means 按距離準則分群，群組意義需要用背景資料判讀。','把借書紀錄按相似程度分堆。電腦能分出幾堆，圖書館老師才可根據書類與借閱時段判斷每堆代表甚麼。','未標籤紀錄|按相似性分群|人解讀群組'],
+['主成分分析（PCA）','PCA 用線性變換找主要變異方向，減少維度時通常會犧牲部分資訊。','從側面拍一排高低不同的積木，可以看清高度變化，深度卻被壓成平面。PCA 選的是保留較多變化的方向。','多個特徵|找主要變異方向|投影至較少維度'],
+['強化學習與目標錯配','智能體與環境互動並根據獎勵學習策略。獎勵設計及安全試錯很重要，探索也未必得到最優策略。AlphaGo 結合監督學習、強化學習及搜尋。','假設只按派件速度給分，機械人可能走得太急。若真正目標包括安全，就要把安全納入約束與評估。','觀察環境|採取行動|取得獎勵|更新策略'],
+['一個專案混合三種範式','可先分群探索結構，再做有標籤的預測，最後在模擬環境中優化決策。','先把顧客按行為分群，再用有答案的紀錄估計送貨時間，最後在模擬倉庫學習揀貨路線。','非監督：探索|監督：預測|強化：優化決策',true]
+],['把沒有標籤的借閱紀錄按行為分群，屬哪一類？','非監督式學習','監督式學習','強化學習','輸入只有紀錄，目標是找群組。']],
+['從問題定義到模型部署的完整流程','16–17','17–18',[
+['問題定義與資料治理','先界定可量度任務、成功標準和用途，再合法及合乎倫理地收集、清理資料。檢查缺漏、重複、格式、極端值及代表性。','食堂要預測明天需要幾多份午餐。先決定如何衡量誤差，再檢查歷史紀錄有沒有把同一天算兩次。','定義與衡量|取得與清理資料|檢查代表性'],
+['訓練集、驗證集、測試集','訓練集用於學參數，驗證集用於選模型及調超參數，獨立測試集用於最終評估。70／15／15 是參考比例。','平時練習用訓練集。模擬卷用來挑讀書方法。最後用一份從未看過的卷估計實力。','訓練：學參數|驗證：比較方案|測試：最終評估'],
+['時間切分與群組切分','預測未來時用較早資料訓練，較新資料用於驗證及測試。同一實體的紀錄須按群組分配。','用一月至九月預測十月。若要測能否推廣到新學生，同一學生的多筆紀錄要留在同一組。','較早期間|驗證期間|最終測試期間'],
+['資料洩漏','重複使用測試集調參、用未來資訊預測過去，或使用透露答案的特徵，都會令評估偏高。','要預測午餐銷量，若輸入包含當天收市後才有的銷售總額，就等於先拿到答案線索。','模型預測時可用的資料|獨立測試|估計新資料表現'],
+['部署、監測與重訓','上線後追蹤錯誤與資料分佈改變，適時重訓。可記錄模型版本、決策及覆核。','食堂更改餐單後，舊模型連續低估需求。先找出改變源頭，再用新資料評估要否更新。','部署|監測錯誤|檢查分佈|需要時重訓']
+],['團隊反覆用同一測試集揀模型，最終分數有甚麼問題？','容易高估泛化表現','會自動提高公平性','只會令訓練慢','模型選擇已間接參考測試資訊。']],
+['損失函數、學習率與過擬合','17–18','18–20',[
+['損失函數與梯度下降','損失函數量度預測與目標的差距。梯度下降依損失對參數的梯度更新模型。','估午餐份數時，先量度猜錯多少，再找調高或調低哪個參數才有望減少這個誤差。','預測|計算損失|找下降方向|更新參數'],
+['學習率','學習率控制每步更新幅度。太大可能震盪，太小可能進展緩慢。診斷要結合曲線、資料批次與優化器。','下樓梯時每步跨太遠，可能反覆越過最低點。每步只移一點點，則要很久才到。','太小：慢|合適：逐步下降|太大：可能震盪'],
+['欠擬合與過擬合','欠擬合時連訓練資料的有用規律也沒學好。過擬合可能出現訓練損失下降、驗證損失回升。曲線只提供診斷線索。','練習和模擬卷都得低分，可能連基本方法也未掌握。練習近乎滿分但新題常答錯，可能背熟了練習細節。','比較訓練／驗證曲線|辨識模式|檢查資料與模型'],
+['改善過擬合與早停','可增加代表性資料、資料增強、簡化模型、權重正則化、Dropout 或早停。早停依驗證表現，通常設定耐心週期。','保留模擬卷成績最好的模型版本。允許幾輪波動，再決定是否停止。','追蹤驗證指標|記住最佳版本|等待耐心週期|適時停止'],
+['獨立評估與學習曲線','泛化須用獨立資料及符合用途的指標。增加資料後驗證誤差若仍高，可檢查特徵或模型容量。','給學生更多不同類型的練習後，陌生題成績明顯提升，表示原來的練習覆蓋可能不足。','改變訓練資料量|比較驗證表現|檢查成因']
+],['訓練損失持續下降，驗證損失先降後升，最典型的線索是？','過擬合','訓練輪數一定太少','模型一定已充分泛化','模型可能開始貼合訓練樣本的偶然細節。']],
+['分類指標、混淆矩陣與實際風險','18–20','20–21',[
+['混淆矩陣','真正例 TP、假正例 FP、真負例 TN、假負例 FN，由實際與預測結果交叉統計。','以「需要覆核」作正例。真有問題而被標記是 TP，正常卻被標記是 FP，有問題卻漏掉是 FN，正常且沒有被標記是 TN。','實際類別|預測類別|四格對照'],
+['準確率、精確率、召回率與 F1','Accuracy 量度全體答對比例。Precision 在預測正例中找真。Recall 在實際正例中計被找到的比例。F1 是精確率與召回率的調和平均。','老師收到十張警報，其中八張有問題，精確率是八成。全班其實有二十宗問題，只抓到八宗，召回率是四成。','全部樣本：Accuracy|所有標記：Precision|實際正例：Recall|兼顧兩者：F1'],
+['類別不平衡與錯誤代價','當正例罕見時只看準確率容易誤判。正式警告的誤報代價較高，初篩的漏報代價可能較高。應按後果選指標與覆核方式。','一百宗只有一宗真的有問題。全部判正常可以得 99% 準確率，但唯一的問題被漏掉，召回率為零。','列出誤報／漏報後果|選擇指標|安排人工覆核'],
+['公平性','按人群、地區或設備比較錯誤率，調查差異來源。整體平均可能掩蓋部分群組承受較大錯誤風險。','同一套校園辨識系統在甲課室準確，但在乙課室因光線不同經常漏報。分開看才找得出問題。','整體表現|分組錯誤率|調查及改善'],
+['ROC 與 AUROC','ROC 描繪不同閾值下的真陽性率與假陽性率，AUROC 衡量排序能力。實際採用的閾值仍要考慮錯誤成本。','把所有個案由可疑到不太可疑排好。移動警報分界，看看多抓到幾宗真問題，同時增加多少誤報。','排序|移動閾值|比較 TPR／FPR|衡量成本',true]
+],['某類異常只佔 1%，模型一律判正常。其召回率是多少？','0%','99%','100%','實際有異常的個案全部漏掉，TP 為零。']],
+['神經網絡與深度表示學習','20–21','21–23',[
+['輸入層、隱藏層、輸出層','人工神經網絡由可學習參數與連續運算構成。可使用線性變換、啟動函數、正規化或注意力建立新表示。','把照片交給多個處理步驟。每步把手上的數字重新組合再交給下一步，最後輸出預測。','輸入|隱藏處理|輸出'],
+['啟動函數與非線性','啟動函數可引入非線性，令模型能表示更複雜的關係。','連做多次線性轉換，合起來仍可寫成一次線性轉換。加入會把負數截成零的 ReLU，曲線便可以出現折角。','線性變換|非線性啟動|新表示'],
+['輸出方式與 Softmax','回歸常直接輸出連續數值。二元分類可輸出分數或機率。互斥多類別分類常用 Softmax。','猜午餐份數需要一個數字。判斷是否垃圾電郵可用一個機率。在三類食物中選一類，可把分數轉為總和為一的機率。','回歸：數值|二元：分數或機率|多類別：常用 Softmax'],
+['逐層表示與可解釋性','深層模型可學到抽象程度不同的統計特徵。逐層抽象是教學示意，單個神經元未必對應可命名概念。','看積木小屋時，你可先看到線條，再看到窗框，最後辨認整間小屋。模型的中間特徵則是很多數值共同表達的。','局部線條|組合形狀|高階特徵'],
+['分佈改變、人手覆核與部署','更多層需要相應資料及運算。模型可能受分佈改變或干擾影響，高風險應用可加入解釋工具、輸入驗證、監測及人手覆核。','只用日間照片訓練的模型，夜間可能出錯。先比較不同光線下的表現，再決定哪些個案要交給人覆核。','辨識輸入改變|監測表現|評估解釋|人手覆核']
+],['預測明天午餐份數，最自然的輸出形式是？','連續數值估計','對每個字做 Softmax','只能輸出 0 或 1','午餐份數是數值目標，回歸模型可先輸出估計值。']]
+];
+
+const view = document.querySelector('#view');
+const senior = document.querySelector('#senior');
+let mode = 'map';
+
+const element = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+
+function button(label, action, pressed) {
+  const node = element('button', label);
+  if (pressed !== undefined) node.setAttribute('aria-pressed', pressed);
+  node.addEventListener('click', action);
+  return node;
+}
+
+function source(section) {
+  return element('p', 'R1 v5.1 · 初中 p.' + section[1] + ' ／ 高中 p.' + section[2], 'source');
+}
+
+function diagram(article, points, symbol) {
+  const flow = element('ol', null, 'flow');
+  const items = points.split('|').map(point => {
+    const item = element('li');
+    item.dataset.symbol = symbol;
+    item.append(element('span', point));
+    flow.append(item);
+    return item;
+  });
+  const status = element('p', null, 'stage');
+  status.setAttribute('aria-live', 'polite');
+  let step = -1;
+  article.append(flow, button('逐步顯示', () => {
+    step = (step + 1) % items.length;
+    items.forEach((item, index) => item.classList.toggle('active', index === step));
+    status.textContent = (step + 1) + '／' + items.length + '　' + items[step].textContent;
+  }), status);
+}
+
+function lossDemo(article) {
+  const demo = element('div', null, 'demo');
+  const chart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  chart.setAttribute('viewBox', '0 0 430 185');
+  chart.setAttribute('role', 'img');
+  chart.setAttribute('aria-label', '訓練損失和驗證損失教學曲線');
+  const curves = {
+    '典型過擬合': ['28,34 100,83 175,120 250,140 320,148 406,154','28,29 100,78 175,105 250,94 320,69 406,37'],
+    '可能欠擬合': ['28,34 100,46 175,55 250,57 320,58 406,60','28,27 100,36 175,44 250,46 320,46 406,48'],
+    '兩者改善': ['28,34 100,83 175,119 250,133 320,140 406,147','28,27 100,65 175,103 250,113 320,121 406,127']
+  };
+  function plot(name) {
+    chart.replaceChildren();
+    ['28,18 28,164 412,164', ...curves[name]].forEach((points, index) => {
+      const line = document.createElementNS(chart.namespaceURI, 'polyline');
+      line.setAttribute('points', points);
+      line.setAttribute('stroke', ['#7893b6','#80dbfc','#ffbc84'][index]);
+      line.setAttribute('stroke-width', index ? '4' : '2');
+      line.setAttribute('fill','none');
+      chart.append(line);
+    });
+    chart.setAttribute('aria-label', name + '：損失對訓練輪次的示意曲線');
+  }
+  const actions = element('div', null, 'actions');
+  Object.keys(curves).forEach(name => actions.append(button(name, () => plot(name))));
+  plot('典型過擬合');
+  demo.append(element('h3','比較損失曲線'), actions, chart, element('p','橫軸是訓練輪次，縱軸是損失。藍線為訓練，橙線為驗證。數值為教學示意。'));
+  article.append(demo);
+}
+
+function matrixDemo(article) {
+  const demo = element('div', null, 'demo');
+  const scenario = element('p');
+  scenario.setAttribute('aria-live', 'polite');
+  const table = element('table');
+  function update(allNegative) {
+    const [tp, fp, fn, tn] = allNegative ? [0,0,1,99] : [8,2,12,78];
+    const rows = [['', '預測正例', '預測負例'], ['實際正例', 'TP = '+tp, 'FN = '+fn], ['實際負例', 'FP = '+fp, 'TN = '+tn]];
+    table.replaceChildren();
+    rows.forEach((row, i) => {
+      const tr = element('tr');
+      row.forEach((value, j) => {
+        const cell = element(i === 0 || j === 0 ? 'th' : 'td', value);
+        if (cell.tagName === 'TH') cell.scope = i === 0 ? 'col' : 'row';
+        tr.append(cell);
+      });
+      table.append(tr);
+    });
+    const precision = tp + fp ? (100*tp/(tp+fp)).toFixed(0)+'%' : '未定義（沒有預測正例）';
+    scenario.textContent = '準確率 '+(tp+tn)+'%　精確率 '+precision+'　召回率 '+(100*tp/(tp+fn))+'%';
+  }
+  const actions = element('div', null, 'actions');
+  actions.append(button('100 宗：20 個實際正例', () => update(false)), button('100 宗：1 個正例，全部判負', () => update(true)));
+  update(false);
+  demo.append(element('h3','切換混淆矩陣情境'), actions, table, scenario);
+  article.append(demo);
+}
+
+function showNote(container, section, note) {
+  const article = element('article');
+  article.append(element('h2', note[0]), note[4] ? element('p','高中補充','source') : '', element('h3','教材重點'), element('p',note[1]), element('h3','費曼式解說'), element('p',note[2]));
+  const relationships = ['概念從屬','CNN、RNN、Transformer','決策樹、支持向量機與線性回歸','學習率','準確率、精確率、召回率與 F1','輸出方式與 Softmax'];
+  diagram(article,note[3], relationships.includes(note[0]) ? '·' : '→');
+  if (note[0] === '欠擬合與過擬合') lossDemo(article);
+  if (note[0] === '混淆矩陣' || note[0] === '準確率、精確率、召回率與 F1') matrixDemo(article);
+  article.append(source(section));
+  container.append(article);
+}
+
+function map() {
+  const locationKey = location.hash.slice(1);
+  const match = /^2\.([1-6])(?:-(\d+))?$/.exec(locationKey);
+  const selected = match ? Number(match[1])-1 : -1;
+  const layout = element('div',null,'layout');
+  const tree = element('div',null,'tree');
+  const list = element('ul');
+  const detail = element('div');
+  tree.append(button('模組二 · 全圖', () => { location.hash = 'map'; },selected < 0),list);
+  sections.forEach((section,index) => {
+    const item = element('li');
+    const id = '2.'+(index+1);
+    item.append(button(id+' '+section[0], () => { location.hash = id; },selected === index));
+    if (selected === index) {
+      const branches = element('ul');
+      const active = match[2] === undefined ? -1 : Number(match[2]);
+      section[3].forEach((note,j) => {
+        if (note[4] && !senior.checked) return;
+        const leaf = element('li');
+        leaf.append(button(note[0], () => { location.hash = id+'-'+j; },active === j));
+        branches.append(leaf);
+        if (active === j) showNote(detail,section,note);
+      });
+      item.append(branches);
+      if (!detail.hasChildNodes()) {
+        const article = element('article');
+        article.append(element('h2',id+' '+section[0]),element('p','選擇左側知識點，展開教材筆記與費曼式圖解。'),source(section));
+        detail.append(article);
+      }
+    }
+    list.append(item);
+  });
+  if (selected < 0) {
+    const article = element('article');
+    article.append(element('h2','從學習方法到模型評估'),element('p','先看模型如何從資料學習，再追蹤它如何訓練、部署和接受測試。選一節即可展開知識分支。'));
+    diagram(article,'技術關係|學習範式|模型流程|訓練診斷|分類評估|深度表示','→');
+    detail.append(article);
+  }
+  layout.append(tree,detail);
+  view.append(layout);
+}
+
+function render() {
+  view.replaceChildren();
+  document.querySelectorAll('[data-mode]').forEach(control => control.setAttribute('aria-pressed',control.dataset.mode === mode));
+  if (mode === 'map') return map();
+  sections.forEach((section,i) => {
+    const article = element('article', null, mode === 'quiz' ? 'quiz' : '');
+    article.append(element('h2','2.'+(i+1)+' '+section[0]));
+    if (mode === 'quiz') {
+      const [question, correct, second, third, explanation] = section[4];
+      const result = element('p',null,'stage');
+      result.setAttribute('aria-live','polite');
+      const choices = [correct,second,third];
+      choices.push(...choices.splice(0,i%3));
+      article.append(element('p',question));
+      choices.forEach(choice => article.append(button(choice,() => {
+        result.textContent = choice === correct ? '答對。'+explanation : '再想一想，或按「顯示解答」。';
+      })));
+      article.append(button('顯示解答',() => { result.textContent = correct+'。'+explanation; }),result);
+    } else {
+      section[3].filter(note => !note[4] || senior.checked).forEach(note => {
+        if (mode === 'memory') {
+          const flash = element('details');
+          flash.append(element('summary',note[0]), element('p',note[1]));
+          article.append(flash);
+        } else {
+          article.append(element('h3',note[0]),element('p',note[1]));
+        }
+      });
+    }
+    article.append(source(section));
+    view.append(article);
+  });
+}
+
+document.querySelectorAll('[data-mode]').forEach(control => control.addEventListener('click',() => {
+  mode = control.dataset.mode;
+  render();
+}));
+senior.checked = /-\d+$/.test(location.hash);
+senior.addEventListener('change',render);
+window.addEventListener('hashchange',() => { mode = 'map'; render(); });
+const fullscreen = document.querySelector('#fullscreen');
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    fullscreen.textContent = '瀏覽器未允許全屏';
+  }
+}
+fullscreen.addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',() => {
+  fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+});
+document.querySelector('#print').addEventListener('click',() => window.print());
+render();
+</script>
+</body></html>
+
