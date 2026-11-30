@@ -9,6 +9,7 @@
 @media(max-width:1050px){.map{grid-template-columns:1fr 1fr;gap:20px}.map-root{grid-column:1/-1;grid-row:1;aspect-ratio:auto;border-radius:12px;padding:12px;font-size:23px}.branch:before{display:none}.compare{display:block}.compare .chapter{padding:25px}.chapter{padding:24px}}
 @media(max-width:650px){:root{font-size:16px}header{padding:12px;gap:8px;flex-wrap:wrap}header small{display:none}.module-switch{margin-left:0}header b{font-size:13px}main{padding:24px 14px 45px}.map{grid-template-columns:1fr}.map-root{grid-column:auto}.wing{gap:15px}.branch{padding-left:13px}.branch button{font-size:19px}.toolbar{gap:7px}.toolbar button{font-size:13px;padding:6px 9px}.chapter{padding:22px 17px}h2{font-size:23px}.lesson{padding:15px 12px}.diagram{margin-inline:-5px;padding:8px}.metric-results{grid-template-columns:1fr}.section-nav{gap:5px}.section-nav button{font-size:14px;padding:4px 8px}}
 @media print{@page{size:A4;margin:14mm}header,.toolbar,.section-nav,.intro,footer,#view,.status{display:none!important}#print-content{display:block}body,main{background:white;color:#122b40;padding:0;max-width:none;font-size:11pt}.chapter{border:0;padding:0;margin:0;break-before:page}.chapter:first-child{break-before:auto}h2{font-size:20pt}h3{font-size:14pt;margin-top:20px;break-after:avoid}.original-block{padding:10px 0;break-inside:auto}.source-text{font-size:11pt;line-height:1.7}.reference{font-size:8pt}.explain{background:#f5f8fb}.explain>summary{display:none}.lesson{padding:12px;break-inside:auto}.lesson p{font-size:10pt}.diagram{break-inside:avoid;overflow:visible;margin:8px 0}.diagram svg{min-width:0;max-height:210px}.diagram input,.diagram button,.diagram .controls{display:none}.diagram table{font-size:9pt}.diagram figcaption{font-size:8pt}.metric-results p{font-size:9pt}.compare{display:block}.book-intro{padding:12px}.vocabulary{font-size:10pt}}
+.clean-exit{display:none}.clean .clean-exit{display:block;position:fixed;right:15px;bottom:15px;z-index:20;box-shadow:0 3px 15px #19364d20}.zoom-controls{display:flex;align-items:center;gap:3px}.zoom-controls button{padding:6px 10px}.source-text{font-size:var(--note-size,1rem)}.lesson p{font-size:var(--lesson-size,16px)}@media print{.clean-exit{display:none!important}.source-text{font-size:11pt}.lesson p{font-size:10pt}}
 </style>
 <header><div><b>MACHINE LEARNING / R1</b><small>獅子會全港學界 AI 挑戰賽 · 模組二</small></div><nav class="module-switch" aria-label="切換模組"><a href="/">模組一</a><a href="/module2/" aria-current="page">模組二</a></nav><button id="fullscreen">全屏 F</button></header>
 <main>
@@ -17,12 +18,14 @@
 <div class="toolbar" aria-label="筆記工具">
 <label for="grade">教材版本 <select id="grade"><option value="junior">初中組 S1–S3</option><option value="senior">高中組 S4–S6</option><option value="compare">初高中對照</option></select></label>
 <button id="expand">展開全部講解</button><button id="clean" aria-pressed="false">截圖模式</button>
+<span class="zoom-controls"><button id="smaller" aria-label="縮小筆記字體">−</button><button id="font-reset" aria-label="重設筆記字體">100%</button><button id="larger" aria-label="放大筆記字體">＋</button></span>
 <button id="print-source">列印原文</button><button id="print-lessons">列印含講解</button>
 </div>
 <nav class="section-nav" id="sectionNav" aria-label="模組二章節"></nav>
 <div id="view"></div><div id="print-content"></div><p id="status" class="status" aria-live="polite"></p>
 <footer>原文來源為獅子會全港學界 AI 挑戰賽 R1 v5.1 初中組第 13–21 頁、高中組第 14–23 頁。原文保留教材措辭及標點，依網頁閱讀調整換行。費曼講解、教學例子及互動圖解為教學補充。R1 作答期間不得使用 AI 工具。</footer>
 </main>
+<button class="clean-exit" id="clean-exit">退出截圖模式</button>
 <script id="source-data" type="application/json">{
   "senior": {
     "name": "獅子會AI挑戰賽_高中組_S4-S6_R1溫習材料_v5.1(4).pdf",
@@ -2244,7 +2247,7 @@
     "id": "supervised",
     "section": "2.2",
     "title": "有輸入，也有目標答案",
-    "match": "監督式學習|有標籤|有目標答案|訓練訊號|標註成本|R1 由情境",
+    "match": "(?<!非)監督式學習|有標籤|有目標答案|訓練訊號|標註成本|R1 由情境",
     "explain": [
       "每個訓練例子有輸入 x 和目標 y。模型先猜，再按照目標量度誤差，訓練程序藉此調整參數。",
       "分類的目標是類別，回歸的目標是連續數值。標籤錯誤或樣本缺乏代表性，會影響模型學到的規律和新資料表現。"
@@ -2270,7 +2273,7 @@
     "title": "支持向量機的間隔",
     "match": "支持向量機",
     "explain": [
-      "在這個簡化的二維分類例子中，SVM 尋找分開兩類樣本的分界，並考慮分界與最近樣本之間的間隔。",
+      "在這個簡化的二維分類例子中，SVM 尋找能分開兩類樣本、並令最近樣本與分界之間的間隔盡量大的分界。",
       "靠近間隔邊界、影響分界位置的訓練樣本稱為支持向量。圖示使用可直線分開的資料，實際 SVM 也有軟間隔及核方法等設計。"
     ],
     "example": "藍點和橙點代表兩類訓練資料。虛線之間是示意間隔，被圈起的點靠近間隔邊界。",
@@ -2965,6 +2968,21 @@ document.querySelector('#clean').addEventListener('click',event=>{
   event.currentTarget.setAttribute('aria-pressed',clean);
   event.currentTarget.textContent=clean?'退出截圖模式':'截圖模式';
 });
+document.querySelector('#clean-exit').addEventListener('click',()=>{
+  document.body.classList.remove('clean');
+  document.querySelector('#clean').setAttribute('aria-pressed','false');
+  document.querySelector('#clean').textContent='截圖模式';
+});
+let fontScale=1;
+function changeFont(scale){
+  fontScale=Math.min(1.5,Math.max(.75,scale));
+  document.documentElement.style.setProperty('--note-size',fontScale+'rem');
+  document.documentElement.style.setProperty('--lesson-size',(16*fontScale)+'px');
+  document.querySelector('#font-reset').textContent=Math.round(fontScale*100)+'%';
+}
+document.querySelector('#smaller').addEventListener('click',()=>changeFont(fontScale-.1));
+document.querySelector('#larger').addEventListener('click',()=>changeFont(fontScale+.1));
+document.querySelector('#font-reset').addEventListener('click',()=>changeFont(1));
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape')document.body.classList.remove('clean','presentation');
   const target=event.target;
