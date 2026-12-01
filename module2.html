@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>模組二｜教材原文與費曼圖解</title>
+<title>模組二｜原教材筆記樹</title>
 <style>
 :root{--ink:#18334c;--muted:#53697c;--line:#d5e0e9;--blue:#205e96;--paper:#fff;--bg:#f3f7fa;--accent:#b17926;font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.8}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,a,select,summary{touch-action:manipulation}button,select{background:white;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:7px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--blue)}button[aria-pressed=true],a[aria-current=page]{background:var(--ink);color:white}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e7ab40;outline-offset:3px}a{color:var(--blue)}header{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:14px max(22px,calc((100vw - 1440px)/2));background:var(--paper);border-bottom:1px solid var(--line)}header b{display:block;font-size:15px;letter-spacing:.06em}header small{color:var(--muted);font-size:12px}.module-switch{display:flex;gap:5px;margin-left:auto}.module-switch a{text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}main{max-width:1480px;padding:30px 28px 70px;margin:auto}h1{font-size:clamp(26px,3.4vw,40px);line-height:1.3;margin:0 0 18px;letter-spacing:.02em}h2{font-size:27px;line-height:1.5;margin:0 0 12px}h3{font-size:21px;margin:32px 0 10px}h4{font-size:19px;margin:0 0 12px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 0}.toolbar label{display:flex;gap:8px;align-items:center}.toolbar label select{max-width:100%}.intro{max-width:960px;color:var(--muted);margin:6px 0 14px;font-size:15px}.section-nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 28px}.section-nav button{padding:5px 11px;font-size:15px}.map{display:grid;grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr);gap:24px;align-items:center;padding:16px 0}.wing{display:grid;gap:22px}.map-root{background:var(--ink);color:white;border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.6;font-size:25px;border:8px solid #e0ebf4}.map-root small{font-size:14px}.branch{border-left:4px solid var(--branch);padding:10px 18px;position:relative;background:linear-gradient(90deg,#eaf1f6,transparent)}.branch button{text-align:left;border:0;padding:0;background:none;color:var(--ink);font-weight:750;font-size:21px;line-height:1.6}.branch .topics{display:flex;gap:5px 14px;flex-wrap:wrap;font-size:14px;margin-top:8px;color:var(--muted)}.branch:before{content:"";position:absolute;width:26px;border-top:2px solid var(--line);top:50%;left:-28px}.wing:first-child .branch:before{left:auto;right:-28px}.reading{max-width:980px;margin:auto}.chapter{background:var(--paper);padding:30px 38px;border:1px solid var(--line);border-radius:9px;margin:0 0 28px}.source-meta{font-size:13px;color:var(--muted);margin-bottom:22px;display:flex;gap:10px;flex-wrap:wrap}.source-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.95}.original-block{padding:18px 0;border-bottom:1px solid #e6edf2;break-inside:avoid}.original-block:last-child{border-bottom:0}.reference{color:#62788a;font-size:12px;display:block;margin-top:8px}.explain{margin-top:12px;background:#f3f8fc;border-left:3px solid var(--blue);border-radius:0 6px 6px 0}.explain>summary{cursor:pointer;color:#205e96;font-size:14px;font-weight:700;padding:8px 13px}.lesson{padding:20px 22px;border-top:1px solid var(--line)}.lesson p{margin:10px 0;font-size:16px;line-height:1.9}.lesson .example{color:#485b6d;border-left:2px solid #caac73;padding-left:12px;margin:18px 0}.lesson .example strong{display:block;color:#895d1f;font-size:13px}.diagram{margin-top:18px;overflow-x:auto;background:white;border:1px solid var(--line);border-radius:7px;padding:15px}.diagram svg{width:100%;height:auto;display:block;min-width:420px;font-family:inherit}.diagram svg text{fill:#18334c;font-family:inherit;font-size:17px}.diagram svg .small{font-size:14px;fill:#53697c}.diagram svg .blue{fill:#2568a3}.diagram svg .orange{fill:#bd7025}.diagram figcaption{font-size:13px;color:var(--muted);margin-top:9px}.diagram .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.diagram label{font-size:14px}.diagram input[type=range]{max-width:100%;width:210px;accent-color:var(--blue)}.diagram input[type=number]{width:72px;padding:5px;border:1px solid var(--line);border-radius:5px}.diagram output{font-size:15px}.diagram table{width:100%;border-collapse:collapse;font-size:15px;min-width:320px}.diagram th,.diagram td{border:1px solid var(--line);padding:10px;text-align:center}.diagram td.tp{background:#e3f2f1}.diagram td.fn{background:#fcebd9}.diagram td.fp{background:#fff2e1}.metric-results{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px}.metric-results p{background:#eef4f8;padding:9px;margin:0;font-size:14px}.vocabulary{width:100%;border-collapse:collapse}.vocabulary td,.vocabulary th{border-bottom:1px solid var(--line);text-align:left;padding:8px 12px}.vocabulary th{font-weight:650;font-size:14px;color:var(--muted)}.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}.compare .chapter{padding:24px}.compare .reading{max-width:none}.compare-label{color:var(--blue);font-size:15px;font-weight:700}.empty{padding:30px;color:var(--muted)}.clean header,.clean .toolbar,.clean .section-nav,.clean .intro,.clean footer,.clean details{display:none}.clean main{padding-top:20px}.presentation main{max-width:none}.status{font-size:14px;color:var(--muted)}footer{font-size:12px;color:var(--muted);margin:35px auto 0;max-width:980px;border-top:1px solid var(--line);padding-top:20px}body[data-print=source] .explain{display:none}#print-content{display:none}.book-intro{margin:0 0 25px;padding:18px 24px;background:#e9f1f7;border-left:3px solid var(--blue)}.book-intro p{margin:0;font-size:16px}.book-intro small{font-size:12px;color:var(--muted)}
@@ -11,21 +11,31 @@
 @media print{@page{size:A4;margin:14mm}header,.toolbar,.section-nav,.intro,footer,#view,.status{display:none!important}#print-content{display:block}body,main{background:white;color:#122b40;padding:0;max-width:none;font-size:11pt}.chapter{border:0;padding:0;margin:0;break-before:page}.chapter:first-child{break-before:auto}h2{font-size:20pt}h3{font-size:14pt;margin-top:20px;break-after:avoid}.original-block{padding:10px 0;break-inside:auto}.source-text{font-size:11pt;line-height:1.7}.reference{font-size:8pt}.explain{background:#f5f8fb}.explain>summary{display:none}.lesson{padding:12px;break-inside:auto}.lesson p{font-size:10pt}.diagram{break-inside:avoid;overflow:visible;margin:8px 0}.diagram svg{min-width:0;max-height:210px}.diagram input,.diagram button,.diagram .controls{display:none}.diagram table{font-size:9pt}.diagram figcaption{font-size:8pt}.metric-results p{font-size:9pt}.compare{display:block}.book-intro{padding:12px}.vocabulary{font-size:10pt}}
 .clean-exit{display:none}.clean .clean-exit{display:block;position:fixed;right:15px;bottom:15px;z-index:20;box-shadow:0 3px 15px #19364d20}.zoom-controls{display:flex;align-items:center;gap:3px}.zoom-controls button{padding:6px 10px}.source-text{font-size:var(--note-size,1rem)}.lesson p{font-size:var(--lesson-size,16px)}@media print{.clean-exit{display:none!important}.source-text{font-size:11pt}.lesson p{font-size:10pt}}
 </style>
-<header><div><b>MACHINE LEARNING / R1</b><small>獅子會全港學界 AI 挑戰賽 · 模組二</small></div><nav class="module-switch" aria-label="切換模組"><a href="/">模組一</a><a href="/module2/" aria-current="page">模組二</a></nav><button id="fullscreen">全屏 F</button></header>
-<main>
-<h1>甚麼是機器學習？</h1>
-<p class="intro">教材原文按節排列。展開各段下方的費曼講解，可查看教學例子與圖解。</p>
-<div class="toolbar" aria-label="筆記工具">
-<label for="grade">教材版本 <select id="grade"><option value="junior">初中組 S1–S3</option><option value="senior">高中組 S4–S6</option><option value="compare">初高中對照</option></select></label>
-<button id="expand">展開全部講解</button><button id="clean" aria-pressed="false">截圖模式</button>
-<span class="zoom-controls"><button id="smaller" aria-label="縮小筆記字體">−</button><button id="font-reset" aria-label="重設筆記字體">100%</button><button id="larger" aria-label="放大筆記字體">＋</button></span>
-<button id="print-source">列印原文</button><button id="print-lessons">列印含講解</button>
-</div>
-<nav class="section-nav" id="sectionNav" aria-label="模組二章節"></nav>
-<div id="view"></div><div id="print-content"></div><p id="status" class="status" aria-live="polite"></p>
-<footer>原文來源為獅子會全港學界 AI 挑戰賽 R1 v5.1 初中組第 13–21 頁、高中組第 14–23 頁。原文保留教材措辭及標點，依網頁閱讀調整換行。費曼講解、教學例子及互動圖解為教學補充。R1 作答期間不得使用 AI 工具。</footer>
+<style>/* Module 1 reading-tree layout, shared proportions and typography. */
+:root{--ink:#172c42;--muted:#5f7287;--line:#d8e3ec;--paper:#f2f6fa;--accent:#275da8;--green:#087e69;--gold:#b56e1b;font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei','Noto Sans CJK TC',sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--paper)}body{font-size:18px;background:var(--paper)}button{font-weight:650;border-radius:10px;padding:10px 16px;line-height:normal}button.primary,button.active,button[aria-pressed=true]{background:#224f79;color:#fff;border-color:#224f79}header{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid var(--line);background:white;position:sticky;top:0;z-index:10}header .brand{font-size:16px;letter-spacing:.12em;font-weight:800;color:#225b94}header .sub{font-size:14px;color:var(--muted)}header button{font-size:14px;padding:8px 12px}.module-switch{margin-left:auto}main.shell{max-width:1550px;margin:0 auto;padding:24px 36px 100px}.eyebrow{color:#376d9d;font-size:14px;font-weight:750;letter-spacing:.12em;margin:0 0 6px}h1{font-size:clamp(28px,3.5vw,46px);margin:6px 0 4px;line-height:1.15;letter-spacing:-.035em}.maptop{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.maptop .intro{font-size:14px;line-height:1.5;margin:8px 0 0}.mode{display:flex;gap:5px;border:1px solid var(--line);padding:4px;border-radius:12px;background:white}.mode button{font-size:14px;padding:7px 10px;border:0;white-space:nowrap}.mode button.active{background:#dcecf9;color:#184e88}.progress-label{font-size:14px;color:var(--muted);margin-top:10px}.progress{height:7px;background:#e0e9f1;border-radius:10px;overflow:hidden;margin-top:8px}.progress span{height:100%;display:block;background:#087e69;transition:width .25s}.tree-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}.tree-toolbar .small{font-size:13px;color:var(--muted)}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}.chapter-nav button{font-size:15px}.tree-wrap{overflow:auto;background:#fff;border:1px solid #d8e3ec;border-radius:14px;padding:22px 18px;position:relative;scroll-behavior:auto}.tree-stage{position:relative;display:grid;grid-template-columns:minmax(620px,1fr) 130px minmax(620px,1fr);gap:22px;align-items:center;min-width:1414px;padding:10px 3px}.tree-stage.focused{grid-template-columns:125px minmax(800px,1fr);min-width:970px;max-width:1400px;margin:auto}.tree-side{display:flex;flex-direction:column;justify-content:center;gap:36px;z-index:1}.tree-root{position:relative;z-index:2;background:#173a59;border-radius:12px;color:white;text-align:center;padding:16px 8px;font-weight:750;font-size:22px;line-height:1.38;box-shadow:0 4px 12px #173a591a}.tree-root small{display:block;font-size:11px;font-weight:600;color:#d6e5f4;letter-spacing:.06em;margin-top:7px}.tree-chapter{display:grid;grid-template-columns:126px minmax(0,1fr);gap:19px;align-items:center;--tc:#245f9b;--tt:#e5f0fc}.tree-left .tree-chapter{grid-template-columns:minmax(0,1fr) 126px}.tree-left .tree-section{grid-column:2;grid-row:1}.tree-left .tree-groups{grid-column:1;grid-row:1}.tree-section{position:relative;background:var(--tt);border:1px solid var(--tc);border-left:4px solid var(--tc);border-radius:8px;padding:11px 8px;color:var(--tc);font-weight:800;font-size:16px;line-height:1.42;z-index:2;cursor:pointer;text-align:left}.tree-section .secno{display:block;font-size:25px;line-height:1.1;margin-bottom:6px}.tree-section small{display:block;font-size:10px;font-weight:650;margin-top:8px}.tree-groups{display:flex;flex-direction:column;gap:15px}.tree-group{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:16px}.tree-left .tree-group{grid-template-columns:minmax(0,1fr) 110px}.tree-left .tree-group-name{grid-column:2;grid-row:1}.tree-left .tree-leaves{grid-column:1;grid-row:1}.tree-group-name{font-size:13px;font-weight:800;color:var(--tc);background:#fff;padding:6px 4px;line-height:1.45;border-bottom:2px solid var(--tc);z-index:2;text-align:left}.tree-leaves{display:flex;flex-direction:column;gap:7px}.tree-leaf{position:relative;z-index:2;display:flex;align-items:flex-start;gap:6px;background:#fff;border-bottom:1px solid #c9d6e1;padding:6px 3px 5px 0;line-height:1.48;scroll-margin-top:120px}.tree-leaf:hover{background:#f2f7fb}.tree-leaf.isdone{border-bottom:2px solid #11806a}.leaf-body{flex:1;min-width:0;font-size:13px;color:#203449}.leaf-title{color:var(--tc);font-weight:800}.leaf-text{font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}.leaf-sources{display:flex;align-items:center;gap:5px;font-size:10px;color:#64748b;margin-top:3px;flex-wrap:wrap}.leaf-sources button{background:transparent;border:0;padding:0 2px;font-size:10px;line-height:1.3;color:#64748b;text-decoration:underline;text-underline-offset:2px;border-radius:0}.leaf-sources .high{color:#98601e;font-weight:700}.leaf-caption{font-size:10px;color:#64748b;margin:0 0 3px}.leaf-play{flex:none;align-self:center;background:#fff;color:var(--tc);border:1px solid #d6e2ed;padding:4px 6px!important;min-width:26px;min-height:26px;font-size:12px!important;line-height:1.2;border-radius:5px;cursor:pointer}.leaf-play:hover{background:var(--tt);border-color:var(--tc)}.leaf-play.isdone{background:#e3f1e9;color:#087e69}.tree-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}.tree-stage.focused .tree-chapter{grid-template-columns:165px minmax(0,1fr)}.tree-stage.focused .tree-group{grid-template-columns:165px minmax(0,1fr)}.tree-stage.focused .leaf-body{font-size:18px}.tree-stage.focused .tree-group-name{font-size:17px}.tree-stage.focused .tree-section{font-size:20px}.tree-stage.focused .leaf-sources,.tree-stage.focused .leaf-sources button{font-size:12px}.tree-stage.focused .tree-leaf{padding:9px 5px}.tree-stage.focused .tree-groups{gap:20px}.tree-stage.focused .leaf-caption{font-size:12px}.tree-caption{font-size:12px;color:#5f7287;margin:8px 0 0;line-height:1.6}.tree-legend{display:flex;gap:12px;flex-wrap:wrap;color:#51667d;font-size:13px;margin:8px 0}.tree-stage.overview .tree-group{grid-template-columns:1fr}.tree-stage.overview .tree-group-name{font-size:15px}.tree-stage.overview .tree-left .tree-group-name{grid-column:1}.tree-stage.overview .tree-leaves{display:none}.tree-stage.overview{min-width:1000px;grid-template-columns:minmax(390px,1fr) 130px minmax(390px,1fr)}.tree-stage.overview.focused{grid-template-columns:125px minmax(600px,1fr);min-width:800px}.tree-stage.overview .tree-chapter{grid-template-columns:150px minmax(0,1fr)}.tree-stage.overview .tree-left .tree-chapter{grid-template-columns:minmax(0,1fr) 150px}.tree-stage.overview .tree-left .tree-section{grid-column:2}.tree-stage.overview .tree-left .tree-groups{grid-column:1}.tree-stage.overview .tree-group-name{cursor:pointer}.tree-stage.overview .tree-side{gap:25px}.tree-stage.overview .tree-group-name{padding:9px 8px}.tree-wrap.clean .leaf-play,.tree-wrap.clean .leaf-sources .played{display:none}.tree-wrap.clean .tree-leaf.isdone{border-bottom:1px solid #c9d6e1}.tree-wrap.clean .tree-leaf:hover{background:white}.tree-wrap.clean .leaf-sources button{pointer-events:none;text-decoration:none}.tree-wrap.clean .tree-section small{display:none}.tree-wrap.clean .tree-section{cursor:default}.tree-wrap.clean .tree-leaf{padding-right:0}body:has(.tree-wrap.clean) .bar{display:none}body:has(.tree-wrap.clean) header{position:static!important}.tree-wrap.clean{scroll-margin-top:0}.bar{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:10px;background:#ffffffee;backdrop-filter:blur(9px);border-top:1px solid var(--line);padding:11px 20px}.bar .status{font-size:14px;color:var(--muted);margin-right:14px}.bar button{font-size:16px}.bar .next{min-width:170px}.tree-pop{position:fixed;inset:0;z-index:100;background:#15304b88;display:flex;align-items:center;justify-content:center;padding:22px}.tree-pop[hidden]{display:none}.tree-pop article{width:min(850px,96vw);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:23px;box-shadow:0 15px 50px #15304b38}.tree-pop h2{font-size:23px}.tree-pop p{font-size:16px;line-height:1.7}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.push{flex:1}.v5-note{max-width:1250px;margin:0 auto;padding:8px 0 20px}.v5crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}.v5title{padding:24px 0 12px}.v5title h1{font-size:clamp(28px,4vw,45px);line-height:1.22;color:#245f9b;margin:12px 0}.v5feynman{font-size:clamp(18px,2.3vw,25px);line-height:1.55;max-width:1050px;margin:8px 0;color:#22384d}.v5official{background:white;border:1px solid #d9e4ee;border-left:5px solid #245f9b;border-radius:16px;padding:clamp(14px,2vw,26px);margin:14px 0 22px}.v5official h2{font-size:25px}.v5official p{font-size:19px;line-height:1.65}.v5-note .lesson{background:white;border:1px solid #d9e4ee;border-radius:14px;margin:15px 0;padding:24px}.v5-note .lesson h2{font-size:27px;color:#245f9b}.v5-note .lesson p{font-size:19px}.v5-note .diagram svg{max-height:440px;min-width:420px}.v5-note .diagram{margin:20px 0}.source-variant+.source-variant{border-top:1px dashed #c9d6e1;margin-top:8px;padding-top:8px}.lesson-nav{margin-top:22px}.hidden{display:none!important}.clean-exit{display:none}.tree-wrap.clean~.clean-exit{display:block}footer{font-size:13px;max-width:none;line-height:1.6}.graph-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:10px}.graph-controls button{font-size:14px;padding:7px 10px}.diagram-step-active{filter:drop-shadow(0 0 3px #ecb148)}
+@media(max-width:1050px){main.shell{padding:18px 20px 105px}.maptop{align-items:start}.mode{flex-wrap:wrap}.maptop>div:last-child{max-width:40%}}@media(max-width:650px){header{padding:10px;flex-wrap:wrap}header .sub{display:none}main.shell{padding:15px 10px 120px}.maptop{display:block}.maptop>div:last-child{max-width:none;margin-top:10px}.mode{width:max-content;max-width:100%}.tree-toolbar button{font-size:14px;padding:8px 10px}.chapter-nav button{font-size:14px;padding:8px 10px}.tree-wrap{padding:15px 10px}.bar{flex-wrap:wrap;padding:8px}.bar .status{width:100%;text-align:center;margin:0}.bar button{font-size:14px;padding:7px 9px}.v5-note .lesson{padding:15px}.v5-note .lesson p{font-size:17px}.v5crumb span{font-size:12px}}
+@media print{#view{display:none!important}#print-content{display:block!important}header,.bar,.tree-toolbar,.chapter-nav,.maptop,.tree-pop,.tree-legend,.eyebrow{display:none!important}main.shell{padding:0;max-width:none}.chapter{padding:0;border:0}body{background:white}.clean-exit{display:none!important}}
+</style>
+<header>
+ <div><div class="brand">MACHINE LEARNING / R1</div><div class="sub">獅子會全港學界 AI 挑戰賽 · 模組二 · 教學改編</div></div>
+ <nav class="module-switch" aria-label="切換模組"><a href="/">模組一</a><a href="/module2/" aria-current="page">模組二</a></nav>
+ <button id="mapBtn">筆記總圖 M</button><button id="fullscreen">全屏 F</button><button id="helpBtn">操作說明</button>
+</header>
+<main class="shell">
+ <div id="treeHeading">
+  <p class="eyebrow">MODULE 02 / 教材原文筆記樹</p>
+  <div class="maptop"><div><h1>甚麼是機器學習？</h1><p class="intro">原教材知識關係 · 可直接截圖複習 · ▶ 每條筆記均有獨立費曼式圖解頁</p></div><div><div class="mode" aria-label="教材版本"><button data-grade="junior">初中原文</button><button data-grade="senior">高中原文</button><button data-grade="compare">初高中對照</button></div><select id="grade" aria-label="教材版本" hidden><option value="junior">初中原文</option><option value="senior">高中原文</option><option value="compare">初高中對照</option></select><div class="progress-label" id="progressLabel"></div><div class="progress"><span id="progressFill"></span></div></div></div>
+  <div class="tree-toolbar"><button id="treeDetailed" class="active">完整筆記</button><button id="treeOverview">概念總覽</button><button id="clean">進入純筆記截圖模式</button><button id="treeMinus" aria-label="縮小">−</button><button id="treeFit">100%</button><button id="treePlus" aria-label="放大">＋</button><button id="print-source">列印／存 PDF</button><button id="print-lessons">列印含講解</button></div>
+  <nav class="chapter-nav" id="sectionNav" aria-label="模組二章節"></nav>
+ </div>
+ <div id="view"></div>
+ <button class="clean-exit" id="clean-exit">退出純筆記截圖模式</button>
+ <div id="print-content"></div>
+ <div id="treeLegend" class="tree-legend">▶ 教學解說　✓ 已講解　初／高 p. = 教材版本與頁碼</div>
+ <footer id="sources">來源為獅子會全港學界 AI 挑戰賽 R1 v5.1 初中組第 13–21 頁及高中組第 14–23 頁。知識原文保留教材措辭及標點，按樹狀關係排列。費曼講解、教學例子及圖解為教學補充。正式 R1 作答期間不得使用 AI 工具。</footer>
 </main>
-<button class="clean-exit" id="clean-exit">退出截圖模式</button>
+<div class="bar" id="bar"><span class="status" id="status" aria-live="polite"></span><button id="resetProgress">重置進度 R</button><button id="continue" class="primary next">開始／繼續演示 →</button></div>
+<div class="tree-pop" id="sourcePopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" hidden><article><div class="row"><h2 id="popupTitle"></h2><span class="push"></span><button id="closePopup">關閉</button></div><div id="popupBody"></div></article></div>
 <script id="source-data" type="application/json">{
   "senior": {
     "name": "獅子會AI挑戰賽_高中組_S4-S6_R1溫習材料_v5.1(4).pdf",
@@ -2652,8 +2662,7 @@
     "diagram": "adversarial"
   }
 ]</script>
-<script>
-const BOOKS = JSON.parse(document.querySelector('#source-data').textContent);
+<script>const BOOKS = JSON.parse(document.querySelector('#source-data').textContent);
 const LESSONS = JSON.parse(document.querySelector('#lesson-data').textContent);
 const view = document.querySelector('#view');
 const gradeControl = document.querySelector('#grade');
@@ -2879,134 +2888,233 @@ function matchingLessons(sectionId,block){
   const fallback={'2.1':'selection','2.2':'supervised','2.3':'lifecycle','2.4':'fit','2.5':'cost','2.6':'representation'};
   return sectionLessons.filter(lesson=>lesson.id===fallback[sectionId]);
 }
-function appendTeaching(host,sectionId,block,open=false){
-  const details=el('details',null,'explain');details.open=open;
-  details.append(el('summary','費曼講解與圖解'));
-  const mount=()=>{
-    if(details.dataset.loaded)return;
-    details.dataset.loaded='true';
-    for(const lesson of matchingLessons(sectionId,block)){
-      const article=el('article',null,'lesson');
-      article.append(el('h4',lesson.title));
-      lesson.explain.forEach(paragraph=>article.append(el('p',paragraph)));
-      const example=el('p',null,'example');example.append(el('strong','教學例子'),document.createTextNode(lesson.example));
-      article.append(example,makeDiagram(lesson.diagram));details.append(article);
-    }
-  };
-  details.addEventListener('toggle',()=>{if(details.open)mount();});
-  details.loadTeaching=mount;
-  if(open)mount();
-  host.append(details);
-}
-function renderChapter(grade,index,open=false){
-  const section=BOOKS[grade].sections[index];
-  const article=el('article',null,'chapter');
-  const gradeLabel=grade==='junior'?'初中組 S1–S3':'高中組 S4–S6';
-  article.append(el('h2',section.id+' '+section.title));
-  const pages=[...new Set(section.blocks.flatMap(block=>block.pages))].sort((a,b)=>a-b);
-  article.append(el('div',gradeLabel+' · 教材原文 · p.'+pages[0]+'–'+pages.at(-1),'source-meta'));
-  let previousGroup=-1;
-  section.blocks.forEach((block,blockIndex)=>{
-    if(block.group!==previousGroup&&block.heading!=='正文'&&block.heading!=='本節要點')article.append(el('h3',block.heading));
-    previousGroup=block.group;
-    const note=el('div',null,'original-block');
-    note.id=`${grade}-${section.id}-${blockIndex}`;
-    note.append(el('p',block.text,'source-text'));
-    note.append(el('small',(grade==='junior'?'初中':'高中')+' p.'+block.pages.join('、'),'reference'));
-    if(block.heading!=='中英詞彙表')appendTeaching(note,section.id,block,open);
-    article.append(note);
-  });
-  return article;
-}
-function selectedIndex(){
-  const match=/^#(?:map-)?2\.([1-6])(?:-\d+)?$/.exec(location.hash);
-  return match?Number(match[1])-1:-1;
-}
-function renderMap(grade){
-  const map=el('div',null,'map');
-  const left=el('div',null,'wing'),right=el('div',null,'wing');
-  const root=el('div',null,'map-root');root.append(el('small','模組二'),el('span','甚麼是'),el('span','機器學習？'));
-  BOOKS[grade].sections.forEach((section,index)=>{
-    const branch=el('div',null,'branch');branch.style.setProperty('--branch',colors[index]);
-    branch.append(makeButton(section.id+' '+section.title,()=>location.hash=section.id));
-    const topics=el('div',null,'topics');
-    ['本節要點','正文','拆解一個例子','常見誤解','深入一點'].forEach(title=>topics.append(el('span',title)));
-    branch.append(topics);(index<3?left:right).append(branch);
-  });map.append(left,root,right);return map;
-}
-function render(){
-  const selected=selectedIndex(),grade=gradeControl.value;
-  const nav=document.querySelector('#sectionNav');nav.replaceChildren();
-  ['模組全圖',...shortTitles.map((title,index)=>`2.${index+1} ${title}`)].forEach((title,index)=>{
-    const button=makeButton(title,()=>{location.hash=index===0?'map':'2.'+index;});
-    button.setAttribute('aria-pressed',selected===index-1);nav.append(button);
-  });
-  view.replaceChildren();view.className='';
-  if(selected<0){
-    const level=grade==='senior'?'senior':'junior';
-    const intro=el('div',null,'book-intro');intro.append(el('p',BOOKS[level].intro),el('small',(level==='junior'?'初中':'高中')+' p.'+BOOKS[level].introPage));
-    view.append(intro,renderMap(level));
-  }
-  else if(grade==='compare'){
-    view.className='compare';
-    ['junior','senior'].forEach(level=>{const column=el('div',null,'reading');column.append(renderChapter(level,selected));view.append(column);});
-  }else{const reading=el('div',null,'reading');reading.append(renderChapter(grade,selected));view.append(reading);}
-  document.querySelector('#expand').textContent='展開全部講解';
-  document.querySelector('#expand').disabled=selected<0;
-  document.querySelector('#status').textContent=selected<0?'選擇章節閱讀原文及展開講解。':(grade==='compare'?'左右保留各自教材原文，可逐段對照。':'目前顯示'+(grade==='junior'?'初中組':'高中組')+'教材原文。');
-}
-gradeControl.addEventListener('change',render);
-window.addEventListener('hashchange',render);
-document.querySelector('#expand').addEventListener('click',event=>{
-  const details=[...view.querySelectorAll('.explain')];
-  const shouldOpen=details.some(detail=>!detail.open);
-  details.forEach(detail=>{if(shouldOpen)detail.loadTeaching();detail.open=shouldOpen;});
-  event.currentTarget.textContent=shouldOpen?'收起全部講解':'展開全部講解';
-});
-document.querySelector('#clean').addEventListener('click',event=>{
-  const clean=document.body.classList.toggle('clean');
-  event.currentTarget.setAttribute('aria-pressed',clean);
-  event.currentTarget.textContent=clean?'退出截圖模式':'截圖模式';
-});
-document.querySelector('#clean-exit').addEventListener('click',()=>{
-  document.body.classList.remove('clean');
-  document.querySelector('#clean').setAttribute('aria-pressed','false');
-  document.querySelector('#clean').textContent='截圖模式';
-});
-let fontScale=1;
-function changeFont(scale){
-  fontScale=Math.min(1.5,Math.max(.75,scale));
-  document.documentElement.style.setProperty('--note-size',fontScale+'rem');
-  document.documentElement.style.setProperty('--lesson-size',(16*fontScale)+'px');
-  document.querySelector('#font-reset').textContent=Math.round(fontScale*100)+'%';
-}
-document.querySelector('#smaller').addEventListener('click',()=>changeFont(fontScale-.1));
-document.querySelector('#larger').addEventListener('click',()=>changeFont(fontScale+.1));
-document.querySelector('#font-reset').addEventListener('click',()=>changeFont(1));
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape')document.body.classList.remove('clean','presentation');
-  const target=event.target;
-  if(event.key.toLowerCase()==='f'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.repeat&&!target.closest('input,select,textarea,[contenteditable]'))toggleFullscreen();
-});
-async function toggleFullscreen(){
-  if(document.body.classList.contains('presentation')){document.body.classList.remove('presentation');document.querySelector('#fullscreen').textContent='全屏 F';return;}
-  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
-  catch{document.body.classList.add('presentation');document.querySelector('#fullscreen').textContent='退出投影模式';}
-}
-document.querySelector('#fullscreen').addEventListener('click',toggleFullscreen);
-document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏 F');
-function preparePrint(mode){
-  const printHost=document.querySelector('#print-content');printHost.replaceChildren();
-  const index=selectedIndex();const indices=index<0?[0,1,2,3,4,5]:[index];
-  const grades=gradeControl.value==='compare'?['junior','senior']:[gradeControl.value];
-  document.body.dataset.print=mode;
-  indices.forEach(sectionIndex=>grades.forEach(grade=>printHost.append(renderChapter(grade,sectionIndex,mode==='lessons'))));
-}
-document.querySelector('#print-source').addEventListener('click',()=>{preparePrint('source');window.print();});
-document.querySelector('#print-lessons').addEventListener('click',()=>{preparePrint('lessons');window.print();});
-window.addEventListener('beforeprint',()=>{if(!document.querySelector('#print-content').children.length)preparePrint('source');});
-window.addEventListener('afterprint',()=>{document.querySelector('#print-content').replaceChildren();delete document.body.dataset.print;});
-render();
+let treeZoom=1;
+let treeOverview=false;
+let screenshotMode=false;
+let treeReturnHash='#map';
+let savedTreeScroll={x:0,y:0,windowY:0};
+let slideTimer=null;
+let activeNote=null;
+let previouslyFocused=null;
+const progressKey='module2-textbook-tree-progress-v1';
+let completed=new Set();
+try{completed=new Set(JSON.parse(localStorage.getItem(progressKey)||'[]'));}catch{}
 
+const contentGroups=[
+  [['概念從屬與 AI 方法','人工智能是|大型語言模型|知識表示'],['深度與模型架構','深度|層數|參數|架構']],
+  [['監督式學習','^監督式'],['非監督式學習','^非監督|PCA|分群結果|主成分'],['強化學習','強化|回饋|獎勵|AlphaGo']],
+  [['問題與資料準備','第一步|第二步'],['資料切分與獨立評估','第三步|陷阱|第五步'],['模型訓練與部署','第四|第六步']],
+  [['損失與參數更新','損失函數|學習率'],['擬合診斷','欠擬合|典型跡象'],['改善與早停','改善方法|為降低|早停'],['泛化與獨立評估','泛化能力']],
+  [['混淆矩陣與分類指標','混淆矩陣|準確率（Accuracy）|四個常用'],['不平衡與錯誤成本','罕見|交通意外'],['公平性','公平性']],
+  [['網絡結構與運算','人工神經網絡'],['輸出方式','輸出方式|Softmax'],['深度表示與特徵','深度表示學習|重要提醒|神經元'],['輸入風險與部署','實務意涵|敏感']]
+];
+const sharedGroups=['本節要點','教材例子','常見誤解','R1 考點與應用','深入一點','重點記憶','中英詞彙表'];
+function groupFor(sectionIndex,block){
+  if(block.heading==='本節要點')return '本節要點';
+  if(block.heading==='拆解一個例子')return '教材例子';
+  if(block.heading==='為甚麼要學這個'||block.heading==='R1 會怎樣考')return 'R1 考點與應用';
+  if(block.heading!=='正文')return block.heading;
+  const found=contentGroups[sectionIndex].find(([,pattern])=>new RegExp(pattern).test(block.text));
+  return found?.[0]||contentGroups[sectionIndex].at(-1)[0];
+}
+function notesFor(sectionIndex,mode=gradeControl.value){
+  const grades=mode==='compare'?['junior','senior']:[mode];
+  const notes=[];
+  const common=new Map();
+  for(const grade of grades){
+    BOOKS[grade].sections[sectionIndex].blocks.forEach((block,index)=>{
+      const key=block.heading+'|'+block.text.replace(/\s+/g,'');
+      const variant={grade,block,index};
+      if(mode==='compare'&&common.has(key)){
+        common.get(key).variants.push(variant);
+      }else{
+        const note={sectionIndex,variants:[variant],group:groupFor(sectionIndex,block),id:`${grade}-2.${sectionIndex+1}-${index}`};
+        notes.push(note);common.set(key,note);
+      }
+    });
+  }
+  return notes;
+}
+function allNotes(){return [0,1,2,3,4,5].flatMap(index=>notesFor(index));}
+function noteDone(note){return note.variants.every(v=>completed.has(`${v.grade}-2.${note.sectionIndex+1}-${v.index}`));}
+function persistProgress(){try{localStorage.setItem(progressKey,JSON.stringify([...completed]));}catch{}}
+const highlightTerms=['人工智能','機器學習','深度學習','大型語言模型','監督式學習','非監督式學習','強化學習','損失函數','學習率','欠擬合','過擬合','混淆矩陣','準確率','精確率','召回率','神經網絡','表示學習','啟動函數','本節要點','資料洩漏','Softmax','AUROC','Dropout','Transformer','K-Means','PCA','F1','第一步','第二步','第三步','第四步','第五步','第六步','第四至六步'];
+const termPattern=new RegExp('('+highlightTerms.sort((a,b)=>b.length-a.length).join('|')+')','g');
+function appendOriginal(parent,source){
+  const parts=source.split(termPattern);
+  for(const part of parts){parent.append(highlightTerms.includes(part)?el('strong',part,'leaf-title'):document.createTextNode(part));}
+}
+function pageLabel(variant){return (variant.grade==='junior'?'初':'高')+' p.'+variant.block.pages.join('、');}
+function showSource(variant){
+  previouslyFocused=document.activeElement;
+  const popup=document.querySelector('#sourcePopup');
+  document.querySelector('#popupTitle').textContent=(variant.grade==='junior'?'初中組':'高中組')+' · p.'+variant.block.pages.join('、');
+  const body=document.querySelector('#popupBody');body.replaceChildren();
+  body.append(el('p',BOOKS[variant.grade].name,'tree-mini'),el('p',variant.block.heading,'tree-mini'),el('p',variant.block.text,'source-text'));
+  popup.hidden=false;document.querySelector('#closePopup').focus();
+}
+function closePopup(){document.querySelector('#sourcePopup').hidden=true;previouslyFocused?.focus();}
+function showHelp(){
+  previouslyFocused=document.activeElement;
+  document.querySelector('#popupTitle').textContent='筆記樹操作說明';
+  const body=document.querySelector('#popupBody');body.replaceChildren();
+  ['點擊章節標籤，放大閱讀該節的分類分支與原文知識點。','完整筆記顯示原文，概念總覽只顯示分類關係。','點擊右側 ▶ 進入獨立費曼講解頁，完成後可返回原筆記並記錄進度。','用 −／＋ 調整整棵樹的比例。樹超出視窗時，可在白色畫布內橫向捲動。','純筆記截圖模式保留連線、原文與頁碼。按退出按鈕或 Escape 返回。','快捷鍵 M 返回總圖，F 全屏，R 重置目前版本的講解進度。'].forEach(item=>body.append(el('p',item)));
+  document.querySelector('#sourcePopup').hidden=false;document.querySelector('#closePopup').focus();
+}
+function drawTreeLines(){
+  const stage=document.querySelector('#treeStage'),svg=document.querySelector('#treeLines');
+  if(!stage||!svg)return;
+  const r=stage.getBoundingClientRect(),scale=r.width/stage.offsetWidth;
+  if(!scale)return;
+  svg.setAttribute('viewBox',`0 0 ${stage.offsetWidth} ${stage.offsetHeight}`);
+  const position=element=>{const b=element.getBoundingClientRect();return{x:(b.left-r.left)/scale,y:(b.top-r.top)/scale,w:b.width/scale,h:b.height/scale};};
+  const paths=[];
+  stage.querySelectorAll('[data-parent]').forEach(element=>{
+    const parent=document.getElementById(element.dataset.parent);if(!parent)return;
+    const a=position(parent),b=position(element),left=element.dataset.side==='L';
+    const x=left?a.x:a.x+a.w,endX=left?b.x+b.w:b.x,y=a.y+a.h/2,endY=b.y+b.h/2,middle=(x+endX)/2;
+    paths.push(`<path d="M ${x} ${y} H ${middle} V ${endY} H ${endX}" stroke="${element.dataset.color||'#8aa1b6'}" stroke-opacity=".57" stroke-width="1.45" fill="none" stroke-linejoin="round"/>`);
+  });svg.innerHTML=paths.join('');
+}
+function connection(element,parentId,left,color){element.dataset.parent=parentId;element.dataset.side=left?'L':'R';element.dataset.color=color;}
+function buildChapterTree(sectionIndex,left){
+  const notes=notesFor(sectionIndex),section=BOOKS[gradeControl.value==='senior'?'senior':'junior'].sections[sectionIndex];
+  const chapter=el('div',null,'tree-chapter');
+  const color=['#245f9b','#805a9a','#217d77','#ac6526','#44794a','#6e5b91'][sectionIndex];
+  chapter.style.setProperty('--tc',color);chapter.style.setProperty('--tt',color+'14');
+  const chapterButton=makeButton('',()=>{location.hash=section.id;});chapterButton.className='tree-section';chapterButton.id='sec-'+sectionIndex;
+  chapterButton.append(el('span',section.id,'secno'),el('span',section.title),el('small',`${notes.filter(noteDone).length}/${notes.length} 筆記已講解 · 放大 ↗`));
+  connection(chapterButton,'treeRoot',left,color);
+  const groups=el('div',null,'tree-groups');
+  const names=['本節要點',...contentGroups[sectionIndex].map(([name])=>name),...sharedGroups.filter(name=>name!=='本節要點')];
+  names.forEach((name,groupIndex)=>{
+    const children=notes.filter(note=>note.group===name);if(!children.length)return;
+    const group=el('div',null,'tree-group');
+    const groupName=makeButton(name,()=>{if(treeOverview){treeOverview=false;renderTree();}});groupName.className='tree-group-name';groupName.id=`group-${sectionIndex}-${groupIndex}`;
+    connection(groupName,chapterButton.id,left,color);
+    const leaves=el('div',null,'tree-leaves');
+    children.forEach(note=>{
+      const leaf=el('div',null,'tree-leaf'+(noteDone(note)?' isdone':''));leaf.id='leaf-'+note.id;
+      connection(leaf,groupName.id,left,color);
+      const body=el('div',null,'leaf-body');
+      const variant=note.variants[0];
+      if(!['正文','本節要點','中英詞彙表'].includes(variant.block.heading)&&variant.block.heading!==name)body.append(el('div',variant.block.heading,'leaf-caption'));
+      const original=el('div',null,'leaf-text');appendOriginal(original,variant.block.text);body.append(original);
+      const sources=el('div',null,'leaf-sources');
+      note.variants.forEach(v=>{const button=makeButton(pageLabel(v),()=>showSource(v));button.setAttribute('aria-label',(v.grade==='junior'?'初中':'高中')+'教材原文 p.'+v.block.pages.join('、'));sources.append(button);});
+      if(gradeControl.value==='compare'&&note.variants.length===1)sources.append(el('span',variant.grade==='senior'?'高中原文':'初中原文',variant.grade==='senior'?'high':''));
+      if(noteDone(note))sources.append(el('span','✓ 已講解','played'));
+      body.append(sources);leaf.append(body);
+      const play=makeButton(noteDone(note)?'✓':'▶',()=>openNote(note));play.className='leaf-play'+(noteDone(note)?' isdone':'');
+      play.setAttribute('aria-label','解說 '+variant.block.text.slice(0,35));play.title='獨立費曼式解說頁';leaf.append(play);
+      leaves.append(leaf);
+    });group.append(groupName,leaves);groups.append(group);
+  });chapter.append(chapterButton,groups);return chapter;
+}
+function selectedIndex(){const match=/^#(?:map-)?2\.([1-6])(?:-\d+)?$/.exec(location.hash);return match?Number(match[1])-1:-1;}
+function updateProgress(){
+  const notes=allNotes(),count=notes.filter(noteDone).length;
+  document.querySelector('#progressLabel').textContent=`筆記進度 ${count} / ${notes.length}`;
+  document.querySelector('#progressFill').style.width=(notes.length?count/notes.length*100:0)+'%';
+  const next=notes.find(note=>!noteDone(note));document.querySelector('#status').textContent=next?'下一條筆記：'+next.variants[0].block.text.slice(0,28):'本版本筆記已全部講解';
+}
+function renderTree(){
+  clearInterval(slideTimer);activeNote=null;
+  document.querySelector('#treeHeading').hidden=false;document.querySelector('#treeLegend').hidden=false;document.querySelector('#sources').hidden=false;
+  const selected=selectedIndex();const nav=document.querySelector('#sectionNav');nav.replaceChildren();
+  ['模組全圖',...shortTitles.map((title,index)=>`2.${index+1} ${title}`)].forEach((title,index)=>{const button=makeButton(title,()=>location.hash=index===0?'map':'2.'+index);button.classList.toggle('active',selected===index-1);button.setAttribute('aria-pressed',selected===index-1);nav.append(button);});
+  document.querySelectorAll('[data-grade]').forEach(button=>{button.classList.toggle('active',button.dataset.grade===gradeControl.value);button.setAttribute('aria-pressed',button.dataset.grade===gradeControl.value);});
+  document.querySelector('#treeDetailed').classList.toggle('active',!treeOverview);document.querySelector('#treeOverview').classList.toggle('active',treeOverview);
+  const wrap=el('div',null,'tree-wrap'+(screenshotMode?' clean':''));wrap.id='treeWrap';
+  const stage=el('div',null,'tree-stage'+(selected>=0?' focused':'')+(treeOverview?' overview':''));stage.id='treeStage';stage.style.zoom=treeZoom;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='treeLines';svg.classList.add('tree-lines');svg.setAttribute('aria-hidden','true');stage.append(svg);
+  const root=el('div',null,'tree-root');root.id='treeRoot';root.append(el('span','模組二'),el('br'),el('span','甚麼是'),el('br'),el('span','機器學習？'),el('small','MACHINE LEARNING'),el('small','R1 · v5.1'));
+  if(selected>=0){const side=el('div',null,'tree-side');side.append(buildChapterTree(selected,false));stage.append(root,side);}
+  else{const left=el('div',null,'tree-side tree-left'),right=el('div',null,'tree-side');[0,1,2].forEach(index=>left.append(buildChapterTree(index,true)));[3,4,5].forEach(index=>right.append(buildChapterTree(index,false)));stage.append(left,root,right);}
+  wrap.append(stage);view.replaceChildren(wrap);
+  document.querySelector('#clean-exit').style.display=screenshotMode?'block':'none';
+  document.querySelector('#clean').textContent=screenshotMode?'退出純筆記截圖模式':'進入純筆記截圖模式';
+  document.querySelector('#continue').textContent='開始／繼續演示 →';document.querySelector('#resetProgress').textContent='重置進度 R';
+  updateProgress();requestAnimationFrame(()=>requestAnimationFrame(drawTreeLines));
+}
+function addGraphPlayback(figure){
+  const svg=figure.querySelector('svg');if(!svg)return;
+  const steps=[...svg.children].filter(child=>!['defs','title','desc'].includes(child.tagName.toLowerCase()));
+  if(!steps.length)return;
+  const controls=el('div',null,'graph-controls');const status=el('span','完整圖');let step=steps.length;
+  function show(next){step=Math.max(1,Math.min(steps.length,next));steps.forEach((child,index)=>child.style.opacity=index<step?'1':'.12');status.textContent=`圖解步驟 ${step}/${steps.length}`;}
+  controls.append(makeButton('← 上一格',()=>show(step-1)),makeButton('下一格 →',()=>show(step+1)),makeButton('▶ 自動播放',()=>{clearInterval(slideTimer);show(1);slideTimer=setInterval(()=>{if(step>=steps.length){clearInterval(slideTimer);return;}show(step+1);},550);}),makeButton('顯示完整圖',()=>{clearInterval(slideTimer);show(steps.length);}),status);
+  figure.append(controls);
+}
+function rememberTreePosition(){const wrap=document.querySelector('#treeWrap');if(wrap)savedTreeScroll={x:wrap.scrollLeft,y:wrap.scrollTop,windowY:window.scrollY};}
+function openNote(note){
+  rememberTreePosition();treeReturnHash=location.hash.startsWith('#note/')?treeReturnHash:location.hash||'#map';
+  const variant=note.variants[0];location.hash=`note/${variant.grade}/2.${note.sectionIndex+1}/${variant.index}`;
+}
+function returnToTree(markComplete=false){
+  if(markComplete&&activeNote){activeNote.variants.forEach(v=>completed.add(`${v.grade}-2.${activeNote.sectionIndex+1}-${v.index}`));persistProgress();}
+  location.hash=treeReturnHash;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const wrap=document.querySelector('#treeWrap');if(wrap){wrap.scrollLeft=savedTreeScroll.x;wrap.scrollTop=savedTreeScroll.y;}window.scrollTo(0,savedTreeScroll.windowY);}));
+}
+function renderLesson(grade,sectionId,index){
+  clearInterval(slideTimer);
+  const sectionIndex=Number(sectionId.slice(2))-1,block=BOOKS[grade]?.sections[sectionIndex]?.blocks[index];
+  if(!block){location.hash='map';return;}
+  activeNote=notesFor(sectionIndex).find(note=>note.variants.some(v=>v.grade===grade&&v.index===index))||{sectionIndex,variants:[{grade,block,index}],id:`${grade}-${sectionId}-${index}`};
+  const section=BOOKS[grade].sections[sectionIndex];
+  document.querySelector('#treeHeading').hidden=true;document.querySelector('#treeLegend').hidden=true;document.querySelector('#sources').hidden=true;document.querySelector('#clean-exit').style.display='none';
+  const page=el('div',null,'v5-note');
+  const crumb=el('div',null,'v5crumb');crumb.append(makeButton('← 返回原筆記',()=>returnToTree()),el('span',`模組二 / ${sectionId} / ${groupFor(sectionIndex,block)}`));page.append(crumb);
+  const lessons=matchingLessons(sectionId,block),title=lessons[0]?.title||block.text.slice(0,32);
+  const head=el('div',null,'v5title');head.append(el('p','FEYNMAN LAB · 教學解說','eyebrow'),el('h1',title));
+  if(lessons[0])head.append(el('p',lessons[0].explain[0],'v5feynman'));page.append(head);
+  lessons.forEach(lesson=>{
+    const article=el('article',null,'lesson');article.append(el('h2',lesson.title));lesson.explain.forEach(paragraph=>article.append(el('p',paragraph)));
+    const example=el('p',null,'example');example.append(el('strong','教學例子'),document.createTextNode(lesson.example));article.append(example);
+    const diagram=makeDiagram(lesson.diagram);addGraphPlayback(diagram);article.append(diagram);page.append(article);
+  });
+  const original=el('section',null,'v5official');original.append(el('h2','回到教材原文'),el('p',block.text,'source-text'));
+  const sources=el('div',null,'row');activeNote.variants.forEach(v=>sources.append(makeButton(pageLabel(v)+' ↗',()=>showSource(v))));original.append(sources);page.append(original);
+  const notes=allNotes(),position=notes.findIndex(note=>note.variants.some(v=>v.grade===grade&&v.index===index&&note.sectionIndex===sectionIndex));
+  const navigation=el('div',null,'row lesson-nav');const previous=makeButton('← 上一條筆記',()=>openNote(notes[position-1]));previous.disabled=position<=0;
+  const next=makeButton('下一條筆記 →',()=>openNote(notes[position+1]));next.disabled=position<0||position>=notes.length-1;
+  navigation.append(previous,makeButton('講完，返回原筆記 ✓',()=>returnToTree(true)),next);page.append(navigation);view.replaceChildren(page);
+  document.querySelector('#status').textContent=`${sectionId} · ${grade==='junior'?'初中':'高中'} p.${block.pages.join('、')} · 解說頁`;
+  document.querySelector('#continue').textContent='講完，返回原筆記 ✓';document.querySelector('#resetProgress').textContent='返回總圖';window.scrollTo(0,0);
+}
+function render(){const match=/^#note\/(junior|senior)\/(2\.[1-6])\/(\d+)$/.exec(location.hash);if(match)renderLesson(match[1],match[2],Number(match[3]));else renderTree();}
+function resetProgress(){allNotes().forEach(note=>note.variants.forEach(v=>completed.delete(`${v.grade}-2.${note.sectionIndex+1}-${v.index}`)));persistProgress();renderTree();}
+document.querySelectorAll('[data-grade]').forEach(button=>button.addEventListener('click',()=>{gradeControl.value=button.dataset.grade;renderTree();}));
+gradeControl.addEventListener('change',renderTree);
+document.querySelector('#treeDetailed').addEventListener('click',()=>{treeOverview=false;renderTree();});
+document.querySelector('#treeOverview').addEventListener('click',()=>{treeOverview=true;renderTree();});
+function setZoom(value){treeZoom=Math.min(1.5,Math.max(.35,value));document.querySelector('#treeFit').textContent=Math.round(treeZoom*100)+'%';const stage=document.querySelector('#treeStage');if(stage)stage.style.zoom=treeZoom;requestAnimationFrame(drawTreeLines);}
+document.querySelector('#treeMinus').addEventListener('click',()=>setZoom(treeZoom-.1));document.querySelector('#treePlus').addEventListener('click',()=>setZoom(treeZoom+.1));document.querySelector('#treeFit').addEventListener('click',()=>setZoom(1));
+document.querySelector('#clean').addEventListener('click',()=>{screenshotMode=!screenshotMode;renderTree();});document.querySelector('#clean-exit').addEventListener('click',()=>{screenshotMode=false;renderTree();});
+document.querySelector('#mapBtn').addEventListener('click',()=>location.hash='map');document.querySelector('#helpBtn').addEventListener('click',showHelp);
+document.querySelector('#closePopup').addEventListener('click',closePopup);document.querySelector('#sourcePopup').addEventListener('click',event=>{if(event.target.id==='sourcePopup')closePopup();});
+document.querySelector('#continue').addEventListener('click',()=>{if(activeNote)returnToTree(true);else{const notes=allNotes();openNote(notes.find(note=>!noteDone(note))||notes[0]);}});
+document.querySelector('#resetProgress').addEventListener('click',()=>{if(activeNote)location.hash='map';else resetProgress();});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){closePopup();if(screenshotMode){screenshotMode=false;renderTree();}return;}
+  if(event.target.closest('input,select,textarea,[contenteditable]')||event.ctrlKey||event.metaKey||event.altKey||event.repeat)return;
+  const key=event.key.toLowerCase();if(key==='f')toggleFullscreen();if(key==='m')location.hash='map';if(key==='r'&&!activeNote)resetProgress();
+});
+async function toggleFullscreen(){if(document.body.classList.contains('presentation')){document.body.classList.remove('presentation');document.querySelector('#fullscreen').textContent='全屏 F';return;}try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{document.body.classList.add('presentation');document.querySelector('#fullscreen').textContent='退出投影模式';}}
+document.querySelector('#fullscreen').addEventListener('click',toggleFullscreen);document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏 F');
+window.addEventListener('hashchange',render);window.addEventListener('resize',()=>requestAnimationFrame(drawTreeLines));document.fonts.ready.then(drawTreeLines);
+function printChapter(grade,sectionIndex,includeLessons){
+  const chapter=el('article',null,'chapter'),section=BOOKS[grade].sections[sectionIndex];chapter.append(el('h2',section.id+' '+section.title),el('p',grade==='junior'?'初中組教材原文':'高中組教材原文'));
+  const printedLessons=new Set();let lastGroup=-1;
+  section.blocks.forEach(block=>{
+    if(block.group!==lastGroup&&!['正文','本節要點'].includes(block.heading))chapter.append(el('h3',block.heading));lastGroup=block.group;
+    chapter.append(el('p',block.text,'source-text'),el('small',(grade==='junior'?'初':'高')+' p.'+block.pages.join('、'),'reference'));
+    if(includeLessons&&block.heading!=='中英詞彙表')matchingLessons(section.id,block).forEach(lesson=>{if(printedLessons.has(lesson.id))return;printedLessons.add(lesson.id);const article=el('article',null,'lesson');article.append(el('h4',lesson.title));lesson.explain.forEach(p=>article.append(el('p',p)));article.append(el('p','教學例子　'+lesson.example),makeDiagram(lesson.diagram));chapter.append(article);});
+  });return chapter;
+}
+function preparePrint(mode){const host=document.querySelector('#print-content');host.replaceChildren();const selected=activeNote?activeNote.sectionIndex:selectedIndex(),indices=selected<0?[0,1,2,3,4,5]:[selected],grades=gradeControl.value==='compare'?['junior','senior']:[gradeControl.value];document.body.dataset.print=mode;indices.forEach(index=>grades.forEach(grade=>host.append(printChapter(grade,index,mode==='lessons'))));}
+document.querySelector('#print-source').addEventListener('click',()=>{preparePrint('source');window.print();});document.querySelector('#print-lessons').addEventListener('click',()=>{preparePrint('lessons');window.print();});
+window.addEventListener('beforeprint',()=>{if(!document.querySelector('#print-content').children.length)preparePrint('source');});window.addEventListener('afterprint',()=>{document.querySelector('#print-content').replaceChildren();delete document.body.dataset.print;});
+render();
 </script>
 </html>
